@@ -1,0 +1,31 @@
+import express from "express";
+import { requireAuth } from "../middlewares/auth.middleware.js";
+import { requireRole } from "../middlewares/role.middleware.js";
+import { getRequestCookie,clearAuthSessionCookies } from "../config/authCookies.js";
+import { recoveryService } from "../services/passwordRecovery.service.js";
+import { recoveryEnv,assertOrigin,assertCsrf,csrf,quota,cookieOptions,sendRecoveryError,recoveryError } from "../services/passwordRecoveryProtection.js";
+export function createPasswordRecoveryRouter({service=recoveryService}={}){
+ const router=express.Router();const admin=[requireAuth,requireRole("ADMIN")];
+ router.use((req,res,next)=>{res.set("Cache-Control","no-store");res.set("Referrer-Policy","no-referrer");next();});
+ const handle=(fn,status=200)=>async(req,res)=>{try{return res.status(status).json({success:true,data:await fn(req,res)});}catch(error){return sendRecoveryError(res,error);}};
+ const protect=(action,limit=20,adminMutation=false)=>async(req,res,next)=>{try{assertOrigin(req);if(!req.is("application/json")||req.get("X-Recovery-Intent")!=="reset"||JSON.stringify(req.body??{}).length>12000)throw recoveryError("RECOVERY_INVALID");if(adminMutation)assertCsrf(req);const ip=req.socket?.remoteAddress;if(!ip)throw recoveryError("RECOVERY_UNAVAILABLE",503);await quota(`network:${action}:${ip}`,limit);if(req.body?.reference)await quota(`request:${action}:${String(req.body.reference).slice(0,80)}`,30);if(action==='email')await quota(`email:${String(req.body?.email??'').trim().toLowerCase().slice(0,255)}`,3,3600);next();}catch(error){return sendRecoveryError(res,error);}};
+ router.get('/configuration',handle(()=>({email_active:recoveryEnv('RECOVERY_EMAIL_ENABLED')==='true'})));
+ router.post('/demandes',protect('create',10),handle(req=>service.create(req.body),202));
+ router.post('/statut',protect('status',60),handle(req=>service.status(req.body)));
+ router.post('/email',protect('email',10),handle(req=>service.email(req.body),202));
+ router.post('/email/verifier',protect('email-verify'),handle(async(req,res)=>{const raw=await service.verifyEmail(req.body);res.cookie('pitikorana_recuperation',raw,cookieOptions());return {autorisee:true};}));
+ router.post('/code/verifier',protect('code',20),handle(async(req,res)=>{const raw=await service.verifyCode(req.body);res.cookie('pitikorana_recuperation',raw,cookieOptions());return {autorisee:true};}));
+ router.post('/finaliser',protect('finish'),handle(async(req,res)=>{const result=await service.finish(getRequestCookie(req,'pitikorana_recuperation'),req.body);clearAuthSessionCookies(res);return result;}));
+ router.post('/operation/statut',protect('operation',60),handle(async(req,res)=>{const result=await service.operation(getRequestCookie(req,'pitikorana_recuperation'),req.body?.operation);if(result.etat==='TERMINEE')clearAuthSessionCookies(res);return result;}));
+ router.get('/admin/csrf',...admin,handle(req=>({token:csrf(req)})));
+ router.get('/admin/comptes',...admin,handle(req=>service.accounts(req.query,req.auth)));
+ router.get('/admin/comptes/:id',...admin,handle(req=>service.account(req.params.id,req.auth)));
+ router.get('/admin/demandes',...admin,handle(req=>service.list(req.query,req.auth)));
+ router.get('/admin/demandes/:id',...admin,handle(req=>service.detail(req.params.id,req.auth)));
+ router.post('/admin/demandes/:id/approuver',...admin,protect('admin',30,true),handle(req=>service.approve(req.params.id,req.body,req.auth)));
+ router.post('/admin/demandes/:id/refuser',...admin,protect('admin',30,true),handle(req=>service.refuse(req.params.id,req.body,req.auth)));
+ router.post('/admin/demandes/:id/code',...admin,protect('admin',30,true),handle(req=>service.issue(req.params.id,req.body,req.auth)));
+ router.post('/admin/purger',...admin,protect('admin',30,true),handle(req=>service.purge(req.auth)));
+ return router;
+}
+export default createPasswordRecoveryRouter();

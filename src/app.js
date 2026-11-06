@@ -1,3 +1,4 @@
+import passwordRecoveryRoutes from "./routes/passwordRecovery.routes.js";
 import { isInformationRequest } from "./config/demandeInformationDatabase.js";
 import demandesInformationRoutes from "./routes/demandesInformation.routes.js";
 import express from "express";
@@ -76,7 +77,7 @@ function isAllowedFrontendOrigin(origin) {
   );
 }
 
-export function createApp({ photoUploadMiddleware, requestContext = null } = {}) {
+export function createApp({ photoUploadMiddleware, requestContext = null, recoveryRouter = passwordRecoveryRoutes } = {}) {
   const app = express();
 
   app.use((req, res, next) => {
@@ -152,6 +153,7 @@ export function createApp({ photoUploadMiddleware, requestContext = null } = {})
       : demandesInscriptionRoutes,
   );
   app.use("/api/auth", authRoutes);
+  app.use("/api/recuperation", recoveryRouter);
   app.use("/api/initialisation", initialisationRoutes);
   app.use("/api/utilisateurs", utilisateursRoutes);
   app.use("/api/journees-alahadin-taranaka", journeesAlahadinTaranakaRoutes);
@@ -165,6 +167,15 @@ export function createApp({ photoUploadMiddleware, requestContext = null } = {})
   app.use("/api/fandraisan-anjara", fandraisanAnjaraRoutes);
   app.use("/api/foyers", foyersRoutes);
   app.use("/api/demandes-information", demandesInformationRoutes);
+
+  // Recovery-only parser/error responses must never echo submitted credentials.
+  app.use((error, req, res, next) => {
+    if (!/^\/api\/recuperation(?:\/|$)/i.test(req.path)) return next(error);
+    const invalid = error.type === "entity.parse.failed" || error.type === "entity.too.large";
+    return res.status(error.type === "entity.too.large" ? 413 : invalid ? 400 : 503)
+      .set("Cache-Control", "no-store")
+      .json({ success: false, code: invalid ? "RECOVERY_INVALID" : "RECOVERY_UNAVAILABLE", message: "Service de récupération indisponible." });
+  });
 
   return app;
 }
