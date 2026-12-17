@@ -1,0 +1,168 @@
+{
+  "debut": "2026-12-16T09:12:48.556Z",
+  "checks": [
+    {
+      "name": "REFERENTIEL_PUBLIC_RESPECTE_MASQUAGE",
+      "pass": true
+    },
+    {
+      "name": "PRESERVATION_personne",
+      "pass": true
+    },
+    {
+      "name": "PRESERVATION_element",
+      "pass": true
+    },
+    {
+      "name": "PRESERVATION_relation_personne",
+      "pass": true
+    },
+    {
+      "name": "PRESERVATION_tetiarana_association",
+      "pass": true
+    },
+    {
+      "name": "PRESERVATION_compte_membre",
+      "pass": true
+    },
+    {
+      "name": "EMPREINTES_GEN009A_HORS_FIXTURES",
+      "pass": true
+    },
+    {
+      "name": "SEPT_COMPTES_SUSPENDUS",
+      "pass": true
+    },
+    {
+      "name": "SEPT_COMPTES_AUTH_BANNIS",
+      "pass": true
+    },
+    {
+      "name": "BUCKET_PHOTO_PRIVE",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_TEMPORAIRES_SUPPRIMEES_PAR_CIRCUIT",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_NON_ACCESSIBLES_PAR_URL_PUBLIQUE",
+      "pass": true
+    },
+    {
+      "name": "FICHIERS_PROTEGES_IDENTIQUES",
+      "pass": true
+    }
+  ],
+  "readOnly": true,
+  "preservation": {
+    "personne": {
+      "nombre": 57,
+      "empreinte_identique": true
+    },
+    "element": {
+      "nombre": 17,
+      "empreinte_identique": true
+    },
+    "relation_personne": {
+      "nombre": 64,
+      "empreinte_identique": true
+    },
+    "tetiarana_association": {
+      "nombre": 6,
+      "empreinte_identique": true
+    },
+    "compte_membre": {
+      "nombre": 35,
+      "empreinte_identique": true
+    }
+  },
+  "historical": {
+    "relations": "a502df7903dd471aa0ffe181ee3168cd",
+    "associations": "98df4583abbf78b8ca4a062cfa360208"
+  },
+  "accounts": [
+    {
+      "id": "4208ec9a-b930-44d1-8701-af7d58a2fa20",
+      "authId": "b578ac6c-9987-464a-8884-33c090857b25",
+      "role": "ADMIN",
+      "suspended": true,
+      "authBanned": true
+    },
+    {
+      "id": "f71c7fd6-8829-46b0-b9fc-64473203a819",
+      "authId": "5d6f9fa1-de3b-4cd9-a577-ca35d7ec3ee5",
+      "role": "PASTEUR",
+      "suspended": true,
+      "authBanned": true
+    },
+    {
+      "id": "8342c601-f991-4ea2-b40b-9c1ce75d34d5",
+      "authId": "273974a3-f04d-4f2b-b432-f03819cd0f03",
+      "role": "MEMBRE",
+      "suspended": true,
+      "authBanned": true
+    },
+    {
+      "id": "0bbe1b02-a726-49a8-970b-0193a9767263",
+      "authId": "0a248f51-c341-47fe-9088-251b56798f27",
+      "role": "MEMBRE",
+      "suspended": true,
+      "authBanned": true
+    },
+    {
+      "id": "695f09fa-3f3d-4f8c-8209-a20754f19ab7",
+      "authId": "e584cf21-026e-4a20-b615-a43a4e8f110d",
+      "role": "ADMIN",
+      "suspended": true,
+      "authBanned": true
+    },
+    {
+      "id": "306cf745-82ab-471b-9fff-9434488dec43",
+      "authId": "d09a5f0b-c39f-4c08-8071-81912089498b",
+      "role": "MEMBRE",
+      "suspended": true,
+      "authBanned": true
+    },
+    {
+      "id": "319fa0a3-1394-476c-a965-59f0a82f36f4",
+      "authId": "49deb29a-8c9f-4d07-9b1e-1808b86bbba6",
+      "role": "ADMIN",
+      "suspended": true,
+      "authBanned": true
+    }
+  ],
+  "volumes": {
+    "personne": 77,
+    "element": 24,
+    "relation_personne": 66,
+    "tetiarana_association": 13,
+    "tetiarana_confidentialite": 2,
+    "tetiarana_confidentialite_historique": 4,
+    "tetiarana_correction": 7,
+    "tetiarana_correction_evenement": 14,
+    "tetiarana_correction_piece": 2,
+    "demande_inscription": 16
+  },
+  "photos": [
+    "personnes/6279b5e0-a36e-4172-a2b6-045da448d04f/261025e8-d7d8-47ad-9343-0a280bf46c73.webp",
+    "personnes/cb34eff2-1896-47c7-a7ce-3dd8e67512a8/beb301c9-5079-457c-a7c9-306bcac1db47.webp"
+  ],
+  "temporaryPhotos": [],
+  "photosPublic": [
+    {
+      "chemin": "personnes/6279b5e0-a36e-4172-a2b6-045da448d04f/261025e8-d7d8-47ad-9343-0a280bf46c73.webp",
+      "status": 400
+    },
+    {
+      "chemin": "personnes/cb34eff2-1896-47c7-a7ce-3dd8e67512a8/beb301c9-5079-457c-a7c9-306bcac1db47.webp",
+      "status": 400
+    }
+  ],
+  "files": {
+    "count": 198,
+    "unchanged": true
+  },
+  "finalPass": true,
+  "fin": "2026-12-16T09:12:57.549Z"
+}

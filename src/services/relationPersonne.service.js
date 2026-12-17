@@ -1,5 +1,6 @@
 import database from "../config/db.js";
 import RelationPersonne from "../models/RelationPersonne.js";
+import { preserveTetiaranaSeeds } from "./tetiaranaFamilySeeds.js";
 import { canManagePersonneRecord } from "./personneAuthorization.service.js";
 
 function businessError(message, code) {
@@ -1003,6 +1004,8 @@ async function refreshAutoJustificationsInTransaction(personIds, expected) {
     const sourceIds = relation.proofKeys
       .map((key) => byKey.get(key)?.id)
       .filter((id) => id && id !== target.id);
+    // Validated Tetiarana seeds have their own association proof, not a source relation.
+    if (!sourceIds.length && relation.tetiaranaJustified === true) continue;
     await addAutoJustifications(target.id, sourceIds);
   }
 }
@@ -1017,6 +1020,9 @@ export async function reconcileFamilyInTransaction({ personneIds, idCompteCreate
 
   const manualRows = rows.filter((row) => row.origine === "MANUELLE");
   const { expected } = calculateExpectedAutoRelations({ manualRows, personIds, types });
+  await preserveTetiaranaSeeds(database, personIds, expected, rows, types);
+  assertCalculatedParentCounts(new Map([...manualRows, ...expected.values()]
+    .map(row => [familyRelationKey(row.id_personne_source, row.id_personne_cible), row])));
   const existingAuto = rows.filter((row) => row.origine === "AUTO");
   const obsoleteAutoIds = existingAuto
     .filter((row) => {

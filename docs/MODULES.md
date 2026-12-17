@@ -15,7 +15,7 @@ F = frontend. B = backend. Les chemins sont relatifs au dépôt indiqué. **Rep�
 | Foyers | F+B | F `PersonneFoyerPage`, `src/components/foyer/`. B `foyer*`, SQL 09. | Personnes, relations, sélection des contributeurs | Repéré |
 | Alahadin Taranaka et dons | F+B | F `AlahadinTaranaka*`. B `journeesAlahadinTaranaka*`, `don*`, SQL 10. | Journées, dons et statistiques associées | Repéré |
 | Soso-kevitra, suggestions et traitement | F+B | F `SosoKevitra*`. B services dédiés de décision, soutien, prolongation, contributions et photos, SQL 05. | Rôles, photos, interface avec Tetikasa | Repéré |
-| Tetikasa, projets | F+B | F `Tetikasa*` et éditeurs d’actions, budget, ressources et responsables. B `tetikasa*`, SQL 19–21. | Workflow, rôles, suggestions | Repéré |
+| Tetikasa, projets | F+B | F `Tetikasa*` et éditeurs d’actions, budget, ressources et responsables. B `tetikasa*`, SQL 19–21. | Workflow, rôles, suggestions | [Bloc D](modules/tetikasa-bloc-d.md) ; [Moyens de réception backend](modules/tetikasa-moyens-reception.md), SQL42 préparée, non exécutée. Frontend de configuration reporté à TET-MOY-001B. |
 | Fandraisan’anjara, contributions | F+B | F `FandraisanAnjara*`. B `fandraisanAnjara*`, SQL 22–23. | Personnes, foyers et structure familiale | Repéré |
 | Référentiels | F+B | F `ReferentielsPage`, API `adminReferentiels`. B routes et services des référentiels, SQL 06–07 et 11–18. | Géographie, rôles, langues, relations, activités, compétences et autres listes communes | Repéré |
 

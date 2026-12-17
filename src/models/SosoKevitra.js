@@ -26,10 +26,27 @@ function devise(value) {
   return value.trim().toUpperCase();
 }
 
+const suggestionCategoryCodes = new Set([
+  "TETIKASA",
+  "ASA",
+  "FAMPAHAFANTARANA",
+  "FANDRAISAN_ANJARA",
+  "HAFA",
+]);
+
+function suggestionCategory(value) {
+  if (value === null || value === undefined) return null;
+  if (!suggestionCategoryCodes.has(value)) {
+    throw new Error("La catégorie de suggestion est invalide");
+  }
+  return value;
+}
+
 export default class SosoKevitra {
   constructor(data = {}) {
     this.id = data.id ?? null;
     this.id_auteur = data.id_auteur ?? null;
+    this.categorie_code = suggestionCategory(data.categorie_code);
     this.titre = nullableText(data.titre, "titre", 200);
     this.description = nullableText(data.description, "description");
     this.raison = nullableText(data.raison, "raison");
@@ -71,6 +88,7 @@ export default class SosoKevitra {
       id: this.id,
       id_auteur: this.id_auteur,
       titre: this.titre,
+      categorie_code: this.categorie_code,
       description: this.description,
       raison: this.raison,
       objectif: this.objectif,

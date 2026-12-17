@@ -1,0 +1,28 @@
+
+> frontend_pitikorana@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 2167 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.47 kB │ gzip:   0.31 kB
+dist/assets/index-DTZ7oAiT.css    810.42 kB │ gzip: 137.14 kB
+dist/assets/index-CPOJUb1V.js   1,667.97 kB │ gzip: 413.64 kB
+
+✓ built in 24.80s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[PLUGIN_TIMINGS] Plugin hooks ran for 16.9s of this 24.2s build (70%).
+The slowest hooks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - vite:css-post renderChunk (30%, 7.2s, 1 call)
+  - vite:prepare-out-dir renderStart (7%, 1.6s, 1 call)
+Additional hook time came from the hooks below and from hooks under 1s.
+1 hook is listed without a time. Its calls overlapped, so the time inside one call includes work from other calls. To find its cost, profile the build with `node --cpu-prof`:
+  - vite:css transform (61 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+

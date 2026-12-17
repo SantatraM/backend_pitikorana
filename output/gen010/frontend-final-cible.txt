@@ -1,0 +1,19 @@
+✔ canevas unique : cinq niveaux simultanés, fratrie et deux conjoints, identités uniques (192.9975ms)
+✔ positions de cartes sans chevauchement pour familles larges et noms longs (27.7982ms)
+✔ chemins multiples et cycles : aucune copie de personne, arêtes conservées et signalées (5.3333ms)
+✔ frontières fusionnées, curseurs indépendants et masquage effaçant tout graphe ancien (5.107ms)
+✔ réduction locale et générations ne modifient pas les relations chargées (1.6444ms)
+✔ FR/MG, retour interne sécurisé et absence de données illustratives (130.2832ms)
+✔ annuaire cinq colonnes, deux accès, formulaire existant et routes compatibles (10.6022ms)
+✔ sidebar fusionnée sans accès public nouveau et aucun sélecteur de modes généalogiques (8.5883ms)
+✔ annuaire rendu : cinq colonnes, huit lignes autorisées, aucune information personnelle additionnelle (3.5673ms)
+✔ navigation rendue : Fiche et Arbre sur le même contexte, filtres conservés, formulaire existant (0.9706ms)
+✔ aucun bouton de modification administrative attribué au membre (1.088ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1474.5539

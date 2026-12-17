@@ -1,17 +1,11 @@
 import pg from "pg";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { postgresPoolConfig } from "../runtime/node/postgresPoolConfig.js";
 
 const { Pool } = pg;
 
 let localPool;
 const databaseClientStorage = new AsyncLocalStorage();
-
-function createPool(connectionString, options = {}) {
-  return new Pool({
-    connectionString,
-    ...options,
-  });
-}
 
 function getLocalPool() {
   if (!localPool) {
@@ -21,11 +15,7 @@ function getLocalPool() {
       throw new Error("La variable DATABASE_URL est requise");
     }
 
-    localPool = createPool(connectionString, {
-      ssl: {
-        rejectUnauthorized: false,
-      },
-    });
+    localPool = new Pool(postgresPoolConfig(process.env));
   }
 
   return localPool;

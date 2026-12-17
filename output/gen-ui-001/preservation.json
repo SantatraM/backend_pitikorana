@@ -1,0 +1,12 @@
+{
+  "initial": 682,
+  "changed": [
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\tetiarana\\TetiaranaPeoplePage.tsx",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\tetiarana\\TetiaranaPersonPage.tsx",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetiarana\\CompleteTreeCanvas.tsx",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetiarana\\gen010.ts"
+  ],
+  "protected_unchanged": 678,
+  "backend_unchanged": true,
+  "engine_unchanged": true
+}

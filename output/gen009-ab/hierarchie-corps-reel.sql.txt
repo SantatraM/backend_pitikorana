@@ -1,0 +1,10 @@
+
+BEGIN
+  IF (NEW.rattachement_sup IS DISTINCT FROM OLD.rattachement_sup
+      OR NEW.id_type_element IS DISTINCT FROM OLD.id_type_element)
+     AND (EXISTS(SELECT 1 FROM tetiarana_association WHERE element_id=OLD.id)
+       OR EXISTS(SELECT 1 FROM tetiarana_justification WHERE element_parent_id=OLD.id OR element_enfant_id=OLD.id)) THEN
+    RAISE EXCEPTION 'TETIARANA_HIERARCHIE_ASSOCIEE: retirer ou résoudre les associations avant de modifier la hiérarchie';
+  END IF;
+  RETURN NEW;
+END 

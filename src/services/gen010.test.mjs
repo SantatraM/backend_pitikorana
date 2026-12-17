@@ -1,0 +1,32 @@
+import test,{mock} from 'node:test';import assert from 'node:assert/strict';import net from 'node:net';import tls from 'node:tls';import {readFile} from 'node:fs/promises';
+import {createCompleteGenealogy} from './tetiaranaCompleteTree.service.js';import {createCommonGenealogy} from './tetiaranaCommonTree.service.js';import {projectPrivate,privacyRules} from './tetiaranaPrivacy.js';
+import {createTetiaranaRepository} from './tetiarana.repository.js';import {runWithDatabaseClient} from '../config/db.js';
+mock.method(net.Socket.prototype,'connect',()=>{throw Error('NETWORK_FORBIDDEN')});mock.method(tls,'connect',()=>{throw Error('NETWORK_FORBIDDEN')});mock.method(globalThis,'fetch',()=>{throw Error('NETWORK_FORBIDDEN')});
+const u=n=>`a1000000-0000-4000-8000-${String(n).padStart(12,'0')}`,p=n=>({id:u(n),nom:'Fictif '+n,prenom:null}),auth=role=>({compte:{id:u(99),role},personne:{id:u(98)}});
+function fixture(){let current,hidden=false,cut=false;const calls=[];const repo={reader:async a=>{current=a},transaction:fn=>fn(),person:async key=>({...p(1),id:key}),visible:async()=>!hidden||['ADMIN','PASTEUR'].includes(current.compte.role),relationsVisible:async()=>!cut||['ADMIN','PASTEUR'].includes(current.compte.role),connected:async(root,key)=>key===u(4),frontier:async(root,node,after,limit,mode)=>{calls.push({node,mode,limit,after});return{children:mode==='ASCENDANTS'?[p(2),p(9)]:[p(4)],spouses:[{...p(6),source:node}],expandable:mode==='ASCENDANTS'?[u(2)]:[u(4)],next:null}},lateral:async()=>({rows:[{...p(5),type:'FRATRIE',parent_id:u(2),parent_nom:p(2).nom,parent_prenom:null,a_examiner:true,fratrie_a_examiner:true},{...p(6),type:'CONJOINT'},{...p(7),type:'CONJOINT'}],next:u(7)})};return{repo,calls,set hidden(v){hidden=v},set cut(v){cut=v},tree:createCompleteGenealogy({repository:repo})}}
+test('graphe simultané : ascendants, descendants, demi-fratrie et unions distinctes sans parents inventés',async()=>{
+ const f=fixture(),r=await f.tree.tree(auth('MEMBRE'),u(1));assert(r.liens.some(l=>l.source===u(2)&&l.cible===u(1)&&l.type==='ENFANT'));assert(r.liens.some(l=>l.source===u(1)&&l.cible===u(4)));assert(r.liens.some(l=>l.source===u(2)&&l.cible===u(5)));assert(!r.liens.some(l=>l.source===u(9)&&l.cible===u(5)));assert(r.liens.some(l=>l.source===u(2)&&l.cible===u(5)&&l.a_examiner));assert(!r.liens.some(l=>[u(6),u(7)].includes(l.source)&&l.cible===u(4)&&l.type==='ENFANT'));assert.equal(r.liens.filter(l=>l.type==='CONJOINT'&&l.cible===u(7)).length,1);assert(r.frontieres.some(b=>b.direction==='LATERAUX'&&b.apres===u(7)));
+ assert(f.calls.some(c=>c.mode==='ASCENDANTS'));assert(f.calls.some(c=>c.mode==='DESCENDANTS'));
+});
+test('frontière progressive bornée, appartenance contrôlée et identifiants invalides refusés',async()=>{
+ const f=fixture();await f.tree.tree(auth('MEMBRE'),u(1),{noeud:u(4),direction:'DESCENDANTS',limit:'5',apres:u(3)});assert.equal(f.calls.length,1);assert.equal(f.calls[0].limit,5);assert.equal(f.calls[0].after,u(3));
+ await assert.rejects(()=>f.tree.tree(auth('MEMBRE'),u(1),{noeud:u(55)}),{code:'TETIARANA_FRONTIERE'});await assert.rejects(()=>f.tree.tree(auth('MEMBRE'),u(1),{limit:500}),{code:'TETIARANA_INVALID'});await assert.rejects(()=>f.tree.tree(null,u(1)),{code:'TETIARANA_AUTH'});
+});
+test('404 corrigé : racine visible seule, aucune frontière, relation, classification ou indice secret',async()=>{
+ const f=fixture();f.cut=true;for(const role of ['MEMBRE','BUREAU_ZANAKA_AMPIELEZANA']){const r=await f.tree.tree(auth(role),u(1),{noeud:u(55)});assert.deepEqual(r.personnes,[p(1)]);assert.deepEqual(r.liens,[]);assert.deepEqual(r.frontieres,[]);assert.equal(r.relations_accessibles,false)}assert.equal(f.calls.length,0);
+ const cut={hidden:new Set(),cut:new Set([u(1)]),hiddenElements:new Set()};const projected=projectPrivate({racine:p(1),personnes:[p(1),p(2)],liens:[{source:u(1),cible:u(2)}],frontieres:[{personne_id:u(2)}],total:99,secret:u(2),element_id:u(50)},cut);assert(!JSON.stringify(projected).includes(u(2)));assert(!JSON.stringify(projected).includes(u(50)));assert(!Object.hasOwn(projected,'total'));assert.deepEqual(projected.personnes,[p(1)]);
+});
+test('identité protégée reste refusée ; ADMIN/PASTEUR conservent leurs droits existants',async()=>{
+ const f=fixture();f.cut=true;f.hidden=true;for(const role of ['MEMBRE','BUREAU_ZANAKA_AMPIELEZANA'])await assert.rejects(()=>f.tree.tree(auth(role),u(1)),{code:'TETIARANA_NOT_FOUND'});for(const role of ['ADMIN','PASTEUR'])assert.equal((await f.tree.tree(auth(role),u(1))).relations_accessibles,true);
+ for(const role of ['MEMBRE','BUREAU_ZANAKA_AMPIELEZANA','ADMIN','PASTEUR']){const rules=await privacyRules(auth(role),{query:async sql=>({rows:sql.includes('SELECT personne_id')?[{personne_id:u(1),identite_visible:true,relations_visibles:false}]:[]})});assert.equal(rules.cut.has(u(1)),!['ADMIN','PASTEUR'].includes(role))}
+});
+test('compatibilité des anciens modes : racine protégée rendue seule avant tout voisinage',async()=>{
+ const f=fixture();f.cut=true;const service=createCommonGenealogy({repository:f.repo,family:async()=>{throw Error('MUST_NOT_READ_RELATIONS')}});for(const mode of ['ASCENDANTS','FAMILLE','DESCENDANTS']){const r=await service.tree(auth('MEMBRE'),u(1),{mode});assert.equal(r.relations_accessibles,false);assert.deepEqual(r.personnes,[p(1)])}
+});
+test('contrat latéral réel : parents partagés seulement, visibilité des deux extrémités, pagination avant jointures',async()=>{
+ const code=await readFile(new URL('./tetiarana.repository.js',import.meta.url),'utf8');assert(code.includes('b.parent=a.parent'));assert(code.includes('b.child<>$1'));assert(code.includes('page_ids AS (SELECT DISTINCT id'));assert(!/\blateral\s+AS\s*\(/i.test(code));assert(code.includes('tetiarana_person_visible(r.id_personne_source,true)'));assert(code.includes('tetiarana_person_visible(r.id_personne_cible,true)'));assert(code.includes('reachable(id) AS (SELECT $1::uuid UNION SELECT'));
+});
+test('photos des nœuds : règles de confidentialité existantes avant signature, aucun chemin privé retourné',async()=>{
+ const calls=[],client={query:async(sql)=>{calls.push(sql);return{rows:sql.includes('p.id,s.code AS sexe')?[{id:u(1),sexe:'M',photo_id:u(2),chemin_photo:'PRIVATE_PATH'}]:[]}}};
+ const value=await runWithDatabaseClient(client,()=>createTetiaranaRepository().nodeDetails([u(1)],auth('MEMBRE')));assert.deepEqual(value,[{id:u(1),sexe:'M',photo:null}]);assert(!JSON.stringify(value).includes('PRIVATE_PATH'));assert.equal(calls.length,2);
+});

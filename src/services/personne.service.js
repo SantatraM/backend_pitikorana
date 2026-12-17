@@ -1,4 +1,5 @@
 import database from "../config/db.js";
+import {privateRelationSql} from './tetiaranaPrivacy.js';
 import Personne from "../models/Personne.js";
 import {
   createSignedStorageUrl,
@@ -283,7 +284,7 @@ async function getArbreGenealogique(id, relationCode, childrenKey, generationSte
         ON cible.id = r.id_personne_cible
       LEFT JOIN sexe sexe_cible
         ON sexe_cible.id = cible.id_sexe
-      WHERE NOT cible.id = ANY(arbre.chemin)
+      WHERE ${privateRelationSql()} AND NOT cible.id = ANY(arbre.chemin)
     )
     SELECT id, nom, prenom, code_sexe, generation, chemin
     FROM arbre
@@ -333,7 +334,7 @@ export async function getFratriePersonne(id) {
         JOIN type_relation tr
           ON tr.id = r.id_type_relation
           AND tr.code = 'PARENT'
-        WHERE r.id_personne_source = $1
+        WHERE ${privateRelationSql()} AND r.id_personne_source = $1
       ),
       fratries_explicites AS (
         SELECT r.id_personne_cible AS id_personne
@@ -341,7 +342,7 @@ export async function getFratriePersonne(id) {
         JOIN type_relation tr
           ON tr.id = r.id_type_relation
           AND tr.code = 'FRATRIE'
-        WHERE r.id_personne_source = $1
+        WHERE ${privateRelationSql()} AND r.id_personne_source = $1
       ),
       fratries_deduites AS (
         SELECT r.id_personne_source AS id_personne
@@ -349,7 +350,7 @@ export async function getFratriePersonne(id) {
         JOIN type_relation tr
           ON tr.id = r.id_type_relation
           AND tr.code = 'PARENT'
-        WHERE r.id_personne_source <> $1
+        WHERE ${privateRelationSql()} AND r.id_personne_source <> $1
         GROUP BY r.id_personne_source
         HAVING
           (SELECT count(*) FROM parents_racine) = 2
@@ -420,7 +421,7 @@ export async function getConjointsPersonne(id) {
         JOIN type_relation tr
           ON tr.id = r.id_type_relation
           AND tr.code = 'CONJOINT'
-        WHERE r.id_personne_source = $1
+        WHERE ${privateRelationSql()} AND r.id_personne_source = $1
       )
     SELECT
       racine.id AS id_racine,
@@ -479,7 +480,7 @@ async function getPersonnesLieesDirectes(id, relationCode) {
       AND tr.code = $2
     JOIN personne p ON p.id = r.id_personne_cible
     LEFT JOIN sexe s ON s.id = p.id_sexe
-    WHERE r.id_personne_source = $1
+    WHERE ${privateRelationSql()} AND r.id_personne_source = $1
     ORDER BY p.nom ASC, p.prenom ASC NULLS LAST, p.id ASC`,
     [id, relationCode],
   );
@@ -505,7 +506,7 @@ async function getConjointsFoyer(id) {
         ELSE r.id_personne_source
       END
     LEFT JOIN sexe s ON s.id = p.id_sexe
-    WHERE r.id_personne_source = $1 OR r.id_personne_cible = $1
+    WHERE ${privateRelationSql()} AND (r.id_personne_source = $1 OR r.id_personne_cible = $1)
     ORDER BY p.nom ASC, p.prenom ASC NULLS LAST, p.id ASC`,
     [id],
   );
@@ -520,6 +521,7 @@ async function getEnfantsFoyerExact(parentIds) {
       JOIN type_relation tr
         ON tr.id = r.id_type_relation
         AND tr.code = 'PARENT'
+      WHERE ${privateRelationSql()}
       GROUP BY r.id_personne_source
       HAVING array_agg(
         DISTINCT r.id_personne_cible

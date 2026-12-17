@@ -1,0 +1,490 @@
+{
+  "columns": [
+    {
+      "table_name": "compte_membre",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "compte_membre",
+      "column_name": "id_personne",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "compte_membre",
+      "column_name": "id_auth_user",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "compte_membre",
+      "column_name": "id_role",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "compte_membre",
+      "column_name": "id_statut_compte",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "compte_membre",
+      "column_name": "date_creation",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "compte_membre",
+      "column_name": "date_activation",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "id_personne",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "email",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "telephone",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "reference",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "token_suivi_hash",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "donnees",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "id_statut_demande",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "date_demande",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "date_traitement",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "id_compte_admin_traitement",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "commentaire_admin",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "demande_inscription",
+      "column_name": "id_role_attribue",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "personne",
+      "column_name": "nom",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "prenom",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "nom_usage",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "autres_appellations",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "id_sexe",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "id_statut",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "date_naissance",
+      "data_type": "date",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "annee_naissance",
+      "data_type": "smallint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "lieu_naissance",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "date_deces",
+      "data_type": "date",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "annee_deces",
+      "data_type": "smallint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "adresse",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "id_ville",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "id_lien",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "id_element",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "personne",
+      "column_name": "date_creation",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "personne",
+      "column_name": "date_modification",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "personne",
+      "column_name": "id_compte_createur",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    }
+  ],
+  "constraints": [
+    {
+      "relname": "compte_membre",
+      "conname": "compte_membre_auth_user_unique",
+      "definition": "UNIQUE (id_auth_user)"
+    },
+    {
+      "relname": "compte_membre",
+      "conname": "compte_membre_id_auth_user_fkey",
+      "definition": "FOREIGN KEY (id_auth_user) REFERENCES auth.users(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "compte_membre",
+      "conname": "compte_membre_id_personne_fkey",
+      "definition": "FOREIGN KEY (id_personne) REFERENCES personne(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "compte_membre",
+      "conname": "compte_membre_id_role_fkey",
+      "definition": "FOREIGN KEY (id_role) REFERENCES role(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "compte_membre",
+      "conname": "compte_membre_id_statut_compte_fkey",
+      "definition": "FOREIGN KEY (id_statut_compte) REFERENCES statut_compte_membre(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "compte_membre",
+      "conname": "compte_membre_personne_unique",
+      "definition": "UNIQUE (id_personne)"
+    },
+    {
+      "relname": "compte_membre",
+      "conname": "compte_membre_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "demande_inscription",
+      "conname": "demande_inscription_contact_check",
+      "definition": "CHECK (((NULLIF(TRIM(BOTH FROM email), ''::text) IS NOT NULL) OR (NULLIF(TRIM(BOTH FROM telephone), ''::text) IS NOT NULL)))"
+    },
+    {
+      "relname": "demande_inscription",
+      "conname": "demande_inscription_id_compte_admin_traitement_fkey",
+      "definition": "FOREIGN KEY (id_compte_admin_traitement) REFERENCES compte_membre(id) ON DELETE SET NULL"
+    },
+    {
+      "relname": "demande_inscription",
+      "conname": "demande_inscription_id_personne_fkey",
+      "definition": "FOREIGN KEY (id_personne) REFERENCES personne(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "demande_inscription",
+      "conname": "demande_inscription_id_statut_demande_fkey",
+      "definition": "FOREIGN KEY (id_statut_demande) REFERENCES statut_demande_inscription(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "demande_inscription",
+      "conname": "demande_inscription_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "demande_inscription",
+      "conname": "demande_inscription_reference_key",
+      "definition": "UNIQUE (reference)"
+    },
+    {
+      "relname": "demande_inscription",
+      "conname": "demande_inscription_role_attribue_fk",
+      "definition": "FOREIGN KEY (id_role_attribue) REFERENCES role(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_annee_deces_check",
+      "definition": "CHECK (((annee_deces IS NULL) OR ((annee_deces >= 1800) AND (annee_deces <= 2100))))"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_annee_naissance_check",
+      "definition": "CHECK (((annee_naissance IS NULL) OR ((annee_naissance >= 1800) AND (annee_naissance <= 2100))))"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_check",
+      "definition": "CHECK (((annee_naissance IS NULL) OR (annee_deces IS NULL) OR (annee_deces >= annee_naissance)))"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_check1",
+      "definition": "CHECK (((date_naissance IS NULL) OR (annee_naissance IS NULL) OR ((EXTRACT(year FROM date_naissance))::smallint = annee_naissance)))"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_check2",
+      "definition": "CHECK (((date_deces IS NULL) OR (annee_deces IS NULL) OR ((EXTRACT(year FROM date_deces))::smallint = annee_deces)))"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_check3",
+      "definition": "CHECK (((date_naissance IS NULL) OR (date_deces IS NULL) OR (date_deces >= date_naissance)))"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_compte_createur_fk",
+      "definition": "FOREIGN KEY (id_compte_createur) REFERENCES compte_membre(id) ON DELETE SET NULL"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_id_element_fkey",
+      "definition": "FOREIGN KEY (id_element) REFERENCES element(id)"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_id_lien_fkey",
+      "definition": "FOREIGN KEY (id_lien) REFERENCES lien_avec_falimanjaka(id)"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_id_sexe_fkey",
+      "definition": "FOREIGN KEY (id_sexe) REFERENCES sexe(id)"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_id_statut_fkey",
+      "definition": "FOREIGN KEY (id_statut) REFERENCES statut(id)"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_id_ville_fkey",
+      "definition": "FOREIGN KEY (id_ville) REFERENCES ville(id)"
+    },
+    {
+      "relname": "personne",
+      "conname": "personne_pkey",
+      "definition": "PRIMARY KEY (id)"
+    }
+  ],
+  "references": {
+    "role": [
+      {
+        "id": "e33bbfa4-ba75-46b2-bc40-d9e9de4f6363",
+        "code": "ADMIN"
+      },
+      {
+        "id": "30c41a89-b6e5-4b16-b432-2f10a8cf0f06",
+        "code": "MEMBRE"
+      },
+      {
+        "id": "3de75e74-faca-4579-be55-e94efb3bc160",
+        "code": "PASTEUR"
+      },
+      {
+        "id": "b0adbce5-e685-472f-a55e-b1c960cbdb33",
+        "code": "BUREAU_ZANAKA_AMPIELEZANA"
+      }
+    ],
+    "statut_compte_membre": [
+      {
+        "id": "532c4a9c-27b8-4ff4-854e-af8b720f8a27",
+        "code": "EN_ATTENTE_MOT_DE_PASSE"
+      },
+      {
+        "id": "3da55d8f-633d-4659-b011-c0fcbd403948",
+        "code": "ACTIF"
+      },
+      {
+        "id": "0b5cec7e-04ca-4f94-a8b4-1bca4a86da5f",
+        "code": "SUSPENDU"
+      }
+    ],
+    "statut": [
+      {
+        "id": "30000000-0000-0000-0000-000000000001",
+        "code": "VIVANT"
+      },
+      {
+        "id": "30000000-0000-0000-0000-000000000002",
+        "code": "DECEDE"
+      }
+    ],
+    "type_element": [
+      {
+        "id": "60000000-0000-0000-0000-000000000001",
+        "code": "RAZAMBE"
+      },
+      {
+        "id": "60000000-0000-0000-0000-000000000002",
+        "code": "TARANAKA"
+      },
+      {
+        "id": "60000000-0000-0000-0000-000000000003",
+        "code": "SAMPANA"
+      }
+    ],
+    "type_relation": [
+      {
+        "id": "50d7c885-750e-4683-bf18-092db80a85d8",
+        "code": "PARENT"
+      },
+      {
+        "id": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b",
+        "code": "ENFANT"
+      },
+      {
+        "id": "ed0f04f5-c6a3-46f8-ba4d-07fe603efce2",
+        "code": "FRATRIE"
+      },
+      {
+        "id": "7a3339ed-ea35-4eba-81ed-86f48e9657aa",
+        "code": "CONJOINT"
+      }
+    ]
+  }
+}

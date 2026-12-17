@@ -1,0 +1,2840 @@
+{
+  "debut": "2026-12-16T15:56:28.833Z",
+  "tag": "GEN010T-PRIV-2d60bade",
+  "targetConfirmed": true,
+  "checks": [
+    {
+      "name": "CIBLE_TEST_TLS_IDENTITE",
+      "pass": true
+    },
+    {
+      "name": "CINQ_COMPTES_FICTIFS_ROLES_EXISTANTS",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_CONFIDENTIELLES_MEMBRE_LECTEUR",
+      "pass": true
+    },
+    {
+      "name": "PHOTO_MEMBRES_SIGNEE_UTILISABLE",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_CONFIDENTIELLES_MEMBRE_PROPRIETAIRE",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_CONFIDENTIELLES_ADMIN_LECTEUR",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_CONFIDENTIELLES_PASTEUR_LECTEUR",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_CONFIDENTIELLES_BUREAU_ZANAKA_AMPIELEZANA_LECTEUR",
+      "pass": true
+    },
+    {
+      "name": "PHOTOS_AUCUNE_URL_PUBLIQUE",
+      "pass": true
+    },
+    {
+      "name": "R1_NOEUD_ISOLE_MEMBRE",
+      "pass": true
+    },
+    {
+      "name": "R1_NOEUD_ISOLE_BUREAU_ZANAKA_AMPIELEZANA",
+      "pass": true
+    },
+    {
+      "name": "R1_AUCUNE_FUITE_PAR_PARAMETRE_FRONTIERE",
+      "pass": true
+    },
+    {
+      "name": "R1_ANCIEN_ENDPOINT_ASCENDANTS",
+      "pass": true
+    },
+    {
+      "name": "R1_ANCIEN_ENDPOINT_FAMILLE",
+      "pass": true
+    },
+    {
+      "name": "R1_ANCIEN_ENDPOINT_DESCENDANTS",
+      "pass": true
+    },
+    {
+      "name": "EXCEPTION_AUTORISEE_R1_MEMBRE",
+      "pass": true
+    },
+    {
+      "name": "EXCEPTION_AUTORISEE_R1_ADMIN",
+      "pass": true
+    },
+    {
+      "name": "EXCEPTION_AUTORISEE_R1_PASTEUR",
+      "pass": true
+    },
+    {
+      "name": "ABSENCE_DEDUCTION_DEPUIS_AUTRE_RACINE",
+      "pass": true
+    },
+    {
+      "name": "IDENTITE_PROTEGEE_MEMBRE",
+      "pass": true
+    },
+    {
+      "name": "IDENTITE_PROTEGEE_BUREAU_ZANAKA_AMPIELEZANA",
+      "pass": true
+    },
+    {
+      "name": "ENDPOINT_NON_PUBLIC",
+      "pass": true
+    },
+    {
+      "name": "PROFIL_AUTORISE_MEMBRE_OWNER",
+      "pass": true
+    },
+    {
+      "name": "PROFIL_AUTORISE_MEMBRE_READER",
+      "pass": true
+    },
+    {
+      "name": "PROFIL_AUTORISE_BUREAU_ZANAKA_AMPIELEZANA_READER",
+      "pass": true
+    },
+    {
+      "name": "PROFIL_AUTORISE_ADMIN_READER",
+      "pass": true
+    },
+    {
+      "name": "PROFIL_AUTORISE_PASTEUR_READER",
+      "pass": true
+    },
+    {
+      "name": "COMPATIBILITE_ANCIEN_MODE_ASCENDANTS",
+      "pass": true
+    },
+    {
+      "name": "COMPATIBILITE_ANCIEN_MODE_FAMILLE",
+      "pass": true
+    },
+    {
+      "name": "COMPATIBILITE_ANCIEN_MODE_DESCENDANTS",
+      "pass": true
+    },
+    {
+      "name": "COMPATIBILITE_PERSONNES/profil",
+      "pass": true
+    },
+    {
+      "name": "COMPATIBILITE_PERSONNES/famille",
+      "pass": true
+    },
+    {
+      "name": "COMPATIBILITE_PERSONNES/ascendants",
+      "pass": true
+    },
+    {
+      "name": "COMPATIBILITE_PERSONNES/descendants",
+      "pass": true
+    },
+    {
+      "name": "CORRECTIONS_NON_REGRESSION_CIBLEE",
+      "pass": true
+    },
+    {
+      "name": "DECISION_GENEALOGIQUE_NON_AUTORISEE_MEMBRE",
+      "pass": true
+    },
+    {
+      "name": "DECISION_GENEALOGIQUE_NON_AUTORISEE_BUREAU_ZANAKA_AMPIELEZANA",
+      "pass": true
+    }
+  ],
+  "captures": [
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 8153,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "ADMIN",
+      "url": "/api/personnes/e4f420f1-471a-495d-8115-59a0f35232e2/confidentialite",
+      "method": "PUT",
+      "status": 200,
+      "durationMs": 2604,
+      "body": {
+        "success": true,
+        "data": {
+          "email": "PRIVE",
+          "facebook": "PRIVE",
+          "telephone": "PRIVE",
+          "whatsapp": "PRIVE",
+          "adresse": "PRIVE",
+          "photo": "MEMBRES"
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7326,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7685,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "ADMIN",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7240,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "PASTEUR",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7478,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "BUREAU_ZANAKA_AMPIELEZANA",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7364,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/confidentialite/44ceb9a9-ef5f-43df-b457-41493e534333",
+      "method": "PUT",
+      "status": 200,
+      "durationMs": 2792,
+      "body": {
+        "success": true,
+        "data": {
+          "identite_visible": true,
+          "relations_visibles": false,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3510,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif"
+            }
+          ],
+          "liens": [],
+          "developpables": [],
+          "continuation": null,
+          "relations_accessibles": false
+        }
+      }
+    },
+    {
+      "actor": "BUREAU_ZANAKA_AMPIELEZANA",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3396,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif"
+            }
+          ],
+          "liens": [],
+          "developpables": [],
+          "continuation": null,
+          "relations_accessibles": false
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet?noeud=700f9457-35d2-486f-acfb-66e9d27fec32&direction=DESCENDANTS",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3398,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif"
+            }
+          ],
+          "liens": [],
+          "developpables": [],
+          "continuation": null,
+          "relations_accessibles": false
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/arbre?mode=ASCENDANTS",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3389,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif"
+            }
+          ],
+          "liens": [],
+          "developpables": [],
+          "continuation": null,
+          "relations_accessibles": false
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/arbre?mode=FAMILLE",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3372,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif"
+            }
+          ],
+          "liens": [],
+          "developpables": [],
+          "continuation": null,
+          "relations_accessibles": false
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/arbre?mode=DESCENDANTS",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3434,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif"
+            }
+          ],
+          "liens": [],
+          "developpables": [],
+          "continuation": null,
+          "relations_accessibles": false
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7883,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "ADMIN",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7151,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "PASTEUR",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7591,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/f17e857f-4eae-43bf-974b-ea04e23a9876/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 6616,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+            "nom": "GEN010T-PRIV-2d60bade PERE",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [],
+          "frontieres": [],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/confidentialite/44ceb9a9-ef5f-43df-b457-41493e534333",
+      "method": "PUT",
+      "status": 200,
+      "durationMs": 3118,
+      "body": {
+        "success": true,
+        "data": {
+          "identite_visible": false,
+          "relations_visibles": false,
+          "revision": 2
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 1240,
+      "body": {
+        "success": false,
+        "code": "TETIARANA_NOT_FOUND",
+        "message": "Information indisponible."
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/profil",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 4680,
+      "body": {
+        "success": false,
+        "code": "TETIARANA_NOT_FOUND",
+        "message": "Information indisponible."
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/recherche?q=GEN010T-PRIV-2d60bade",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2038,
+      "body": {
+        "success": true,
+        "data": {
+          "items": [
+            {
+              "id": "e585f564-176e-4919-80e9-8455ab2a06ea",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_ADMIN_1",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "120cece0-ef82-4fce-bb49-22f7e0c47fe5",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_BUREAU_ZANAKA_AMPIELEZANA_5",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "a62a2fca-872b-42b2-89a5-f8478b6fef3d",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_4",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "f9db5800-0825-4f8e-b94e-81d2e18a5d52",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_PASTEUR_2",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "5dca4cc0-651b-40fc-a50f-965baa900a49",
+              "nom": "GEN010T-PRIV-2d60bade SANS_RELATION",
+              "prenom": "Fictif"
+            }
+          ],
+          "limite_atteinte": false
+        }
+      }
+    },
+    {
+      "actor": "BUREAU_ZANAKA_AMPIELEZANA",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 1245,
+      "body": {
+        "success": false,
+        "code": "TETIARANA_NOT_FOUND",
+        "message": "Information indisponible."
+      }
+    },
+    {
+      "actor": "BUREAU_ZANAKA_AMPIELEZANA",
+      "url": "/api/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/profil",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 4761,
+      "body": {
+        "success": false,
+        "code": "TETIARANA_NOT_FOUND",
+        "message": "Information indisponible."
+      }
+    },
+    {
+      "actor": "BUREAU_ZANAKA_AMPIELEZANA",
+      "url": "/api/tetiarana/personnes/recherche?q=GEN010T-PRIV-2d60bade",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2039,
+      "body": {
+        "success": true,
+        "data": {
+          "items": [
+            {
+              "id": "e585f564-176e-4919-80e9-8455ab2a06ea",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_ADMIN_1",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "120cece0-ef82-4fce-bb49-22f7e0c47fe5",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_BUREAU_ZANAKA_AMPIELEZANA_5",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "a62a2fca-872b-42b2-89a5-f8478b6fef3d",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_4",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "f9db5800-0825-4f8e-b94e-81d2e18a5d52",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_PASTEUR_2",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif"
+            },
+            {
+              "id": "5dca4cc0-651b-40fc-a50f-965baa900a49",
+              "nom": "GEN010T-PRIV-2d60bade SANS_RELATION",
+              "prenom": "Fictif"
+            }
+          ],
+          "limite_atteinte": false
+        }
+      }
+    },
+    {
+      "actor": "ANONYME",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 401,
+      "durationMs": 7,
+      "body": {
+        "success": false,
+        "message": "Authentification requise"
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/confidentialite/44ceb9a9-ef5f-43df-b457-41493e534333",
+      "method": "PUT",
+      "status": 200,
+      "durationMs": 2916,
+      "body": {
+        "success": true,
+        "data": {
+          "identite_visible": true,
+          "relations_visibles": true,
+          "revision": 3
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7833,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7774,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "BUREAU_ZANAKA_AMPIELEZANA",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7682,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "ADMIN",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7132,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "PASTEUR",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/complet",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 8447,
+      "body": {
+        "success": true,
+        "data": {
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif"
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": {
+                "url_photo": "[URL SIGNEE PRIVEE NON CONSERVEE]"
+              }
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "photo": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "frontieres": [
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "ASCENDANTS",
+              "apres": null
+            },
+            {
+              "personne_id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "direction": "DESCENDANTS",
+              "apres": null
+            }
+          ],
+          "relations_accessibles": true
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/arbre?mode=ASCENDANTS",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5040,
+      "body": {
+        "success": true,
+        "data": {
+          "element_id": null,
+          "etat": "ASSOCIE",
+          "mode": "ASCENDANTS",
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif",
+            "type_familial": null
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "type_familial": null
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "type_familial": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "type_familial": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "type": "PARENT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "developpables": [],
+          "continuation": null
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/arbre?mode=FAMILLE",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5724,
+      "body": {
+        "success": true,
+        "data": {
+          "element_id": null,
+          "etat": "ASSOCIE",
+          "mode": "FAMILLE",
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif",
+            "type_familial": null
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "type_familial": null
+            },
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "type_familial": null
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "type_familial": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "type_familial": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "type": "PARENT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "developpables": [],
+          "continuation": null
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/arbre?mode=DESCENDANTS",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5394,
+      "body": {
+        "success": true,
+        "data": {
+          "element_id": null,
+          "etat": "ASSOCIE",
+          "mode": "DESCENDANTS",
+          "racine": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif",
+            "type_familial": null
+          },
+          "personnes": [
+            {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "type_familial": null
+            },
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "type_familial": null
+            },
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "type_familial": null
+            }
+          ],
+          "liens": [
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "type": "ENFANT"
+            },
+            {
+              "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "type": "CONJOINT"
+            }
+          ],
+          "developpables": [],
+          "continuation": null
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/profil",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4526,
+      "body": {
+        "success": true,
+        "data": {
+          "personne": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "date_creation": "2026-12-16T15:56:49.140Z",
+            "date_modification": "2026-12-16T15:56:49.140Z",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif",
+            "nom_usage": null,
+            "autres_appellations": null,
+            "lieu_naissance": null,
+            "adresse": null,
+            "date_naissance": null,
+            "date_deces": null,
+            "annee_naissance": null,
+            "annee_deces": null,
+            "id_sexe": null,
+            "id_statut": "30000000-0000-0000-0000-000000000001",
+            "id_ville": null,
+            "id_lien": null,
+            "id_element": null,
+            "sexe": null,
+            "statut": {
+              "id": "30000000-0000-0000-0000-000000000001",
+              "libelle": "Vivant"
+            },
+            "lien": null,
+            "ville": null,
+            "element": null,
+            "razambe": null,
+            "taranaka": null,
+            "sampana": null,
+            "contact": null,
+            "photo": null
+          },
+          "activites": [],
+          "competences": [],
+          "centres_interet": [],
+          "relations": [
+            {
+              "id": "083dc1bd-8664-4cab-bd54-3a150fbca170",
+              "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "id_personne_cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "id_personne_liee": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "id_type_relation": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b",
+              "origine": "MANUELLE",
+              "personne_source": {
+                "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+                "prenom": "Fictif",
+                "sexe": null
+              },
+              "personne_cible": {
+                "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+                "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+                "prenom": "Fictif",
+                "sexe": null
+              },
+              "type_relation": {
+                "id": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b",
+                "code": "ENFANT",
+                "libelle": "Enfant"
+              }
+            },
+            {
+              "id": "1708c769-6698-4a97-a607-12b7a977db8c",
+              "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "id_personne_cible": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "id_personne_liee": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "id_type_relation": "50d7c885-750e-4683-bf18-092db80a85d8",
+              "origine": "MANUELLE",
+              "personne_source": {
+                "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+                "prenom": "Fictif",
+                "sexe": null
+              },
+              "personne_cible": {
+                "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+                "nom": "GEN010T-PRIV-2d60bade PERE",
+                "prenom": "Fictif",
+                "sexe": null
+              },
+              "type_relation": {
+                "id": "50d7c885-750e-4683-bf18-092db80a85d8",
+                "code": "PARENT",
+                "libelle": "Parent"
+              }
+            },
+            {
+              "id": "26e0a4d8-cc50-424c-824f-06fdc6818a50",
+              "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "id_personne_cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "id_personne_liee": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "id_type_relation": "7a3339ed-ea35-4eba-81ed-86f48e9657aa",
+              "origine": "MANUELLE",
+              "personne_source": {
+                "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+                "prenom": "Fictif",
+                "sexe": null
+              },
+              "personne_cible": {
+                "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+                "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+                "prenom": "Fictif",
+                "sexe": null
+              },
+              "type_relation": {
+                "id": "7a3339ed-ea35-4eba-81ed-86f48e9657aa",
+                "code": "CONJOINT",
+                "libelle": "Conjoint(e)"
+              }
+            }
+          ],
+          "can_manage": false
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/famille",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3996,
+      "body": {
+        "success": true,
+        "data": {
+          "personne": {
+            "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+            "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+            "prenom": "Fictif",
+            "sexe": null
+          },
+          "parents": [
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null
+            }
+          ],
+          "conjoints": [
+            {
+              "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+              "nom": "GEN010T-PRIV-2d60bade CONJOINT_A",
+              "prenom": "Fictif",
+              "sexe": null
+            }
+          ],
+          "enfants": [
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null
+            }
+          ],
+          "fratrie": []
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/ascendants",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2080,
+      "body": {
+        "success": true,
+        "data": {
+          "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+          "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+          "prenom": "Fictif",
+          "sexe": null,
+          "generation": 0,
+          "parents": [
+            {
+              "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+              "nom": "GEN010T-PRIV-2d60bade PERE",
+              "prenom": "Fictif",
+              "sexe": null,
+              "generation": -1,
+              "parents": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/personnes/44ceb9a9-ef5f-43df-b457-41493e534333/descendants",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2125,
+      "body": {
+        "success": true,
+        "data": {
+          "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+          "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+          "prenom": "Fictif",
+          "sexe": null,
+          "generation": 0,
+          "enfants": [
+            {
+              "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+              "nom": "GEN010T-PRIV-2d60bade ENFANT_A",
+              "prenom": "Fictif",
+              "sexe": null,
+              "generation": 1,
+              "enfants": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/corrections",
+      "method": "POST",
+      "status": 200,
+      "durationMs": 3793,
+      "body": {
+        "success": true,
+        "data": {
+          "id": "1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+          "statut": "EN_ATTENTE",
+          "revision": 1
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/corrections/1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2958,
+      "body": {
+        "success": true,
+        "data": {
+          "id": "1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+          "demandeur_id": "c187cf41-3250-418f-9109-280acf8b748e",
+          "personne_id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+          "nature": "INFORMATION",
+          "proposition": {},
+          "motif": "GEN010T-PRIV-2d60bade signalement fictif de non-régression",
+          "statut": "EN_ATTENTE",
+          "revision": 1,
+          "created_at": "2026-12-16T16:00:08.880Z",
+          "updated_at": "2026-12-16T16:00:08.880Z",
+          "historique": [
+            {
+              "id": "15",
+              "action": "PROPOSITION",
+              "motif": "GEN010T-PRIV-2d60bade signalement fictif de non-régression",
+              "created_at": "2026-12-16T16:00:08.880Z",
+              "acteur": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3 Fictif"
+            }
+          ],
+          "pieces": [],
+          "avant": {
+            "personne": {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif"
+            }
+          }
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/corrections/1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 930,
+      "body": {
+        "success": false,
+        "code": "TETIARANA_NOT_FOUND",
+        "message": "Proposition indisponible."
+      }
+    },
+    {
+      "actor": "ADMIN",
+      "url": "/api/tetiarana/corrections/1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1969,
+      "body": {
+        "success": true,
+        "data": {
+          "id": "1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+          "demandeur_id": "c187cf41-3250-418f-9109-280acf8b748e",
+          "personne_id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+          "nature": "INFORMATION",
+          "proposition": {},
+          "motif": "GEN010T-PRIV-2d60bade signalement fictif de non-régression",
+          "statut": "EN_ATTENTE",
+          "revision": 1,
+          "created_at": "2026-12-16T16:00:08.880Z",
+          "updated_at": "2026-12-16T16:00:08.880Z",
+          "historique": [
+            {
+              "id": "15",
+              "action": "PROPOSITION",
+              "motif": "GEN010T-PRIV-2d60bade signalement fictif de non-régression",
+              "created_at": "2026-12-16T16:00:08.880Z",
+              "acteur": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3 Fictif"
+            }
+          ],
+          "pieces": [],
+          "avant": {
+            "personne": {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "date_modification": "2026-12-16T15:56:49.140Z"
+            },
+            "relations": [
+              {
+                "id": "083dc1bd-8664-4cab-bd54-3a150fbca170",
+                "origine": "MANUELLE",
+                "id_type_relation": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b",
+                "id_personne_cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+                "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333"
+              },
+              {
+                "id": "1708c769-6698-4a97-a607-12b7a977db8c",
+                "origine": "MANUELLE",
+                "id_type_relation": "50d7c885-750e-4683-bf18-092db80a85d8",
+                "id_personne_cible": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+                "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333"
+              },
+              {
+                "id": "26e0a4d8-cc50-424c-824f-06fdc6818a50",
+                "origine": "MANUELLE",
+                "id_type_relation": "7a3339ed-ea35-4eba-81ed-86f48e9657aa",
+                "id_personne_cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+                "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333"
+              },
+              {
+                "id": "2d94a578-c622-4f87-bd02-853e331227c4",
+                "origine": "MANUELLE",
+                "id_type_relation": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b",
+                "id_personne_cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "id_personne_source": "f17e857f-4eae-43bf-974b-ea04e23a9876"
+              },
+              {
+                "id": "a94084e8-c04a-4f90-a3fa-43ab4e4588d1",
+                "origine": "MANUELLE",
+                "id_type_relation": "50d7c885-750e-4683-bf18-092db80a85d8",
+                "id_personne_cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "id_personne_source": "700f9457-35d2-486f-acfb-66e9d27fec32"
+              },
+              {
+                "id": "cdf275aa-6a86-485e-a77a-f25756744f00",
+                "origine": "MANUELLE",
+                "id_type_relation": "7a3339ed-ea35-4eba-81ed-86f48e9657aa",
+                "id_personne_cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "id_personne_source": "e4f420f1-471a-495d-8115-59a0f35232e2"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "actor": "PASTEUR",
+      "url": "/api/tetiarana/corrections/1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2059,
+      "body": {
+        "success": true,
+        "data": {
+          "id": "1a3098f5-d87e-4b5a-affc-dc80267e8f24",
+          "demandeur_id": "c187cf41-3250-418f-9109-280acf8b748e",
+          "personne_id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+          "nature": "INFORMATION",
+          "proposition": {},
+          "motif": "GEN010T-PRIV-2d60bade signalement fictif de non-régression",
+          "statut": "EN_ATTENTE",
+          "revision": 1,
+          "created_at": "2026-12-16T16:00:08.880Z",
+          "updated_at": "2026-12-16T16:00:08.880Z",
+          "historique": [
+            {
+              "id": "15",
+              "action": "PROPOSITION",
+              "motif": "GEN010T-PRIV-2d60bade signalement fictif de non-régression",
+              "created_at": "2026-12-16T16:00:08.880Z",
+              "acteur": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3 Fictif"
+            }
+          ],
+          "pieces": [],
+          "avant": {
+            "personne": {
+              "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+              "nom": "GEN010T-PRIV-2d60bade COMPTE_MEMBRE_3",
+              "prenom": "Fictif",
+              "date_modification": "2026-12-16T15:56:49.140Z"
+            },
+            "relations": [
+              {
+                "id": "083dc1bd-8664-4cab-bd54-3a150fbca170",
+                "origine": "MANUELLE",
+                "id_type_relation": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b",
+                "id_personne_cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+                "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333"
+              },
+              {
+                "id": "1708c769-6698-4a97-a607-12b7a977db8c",
+                "origine": "MANUELLE",
+                "id_type_relation": "50d7c885-750e-4683-bf18-092db80a85d8",
+                "id_personne_cible": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+                "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333"
+              },
+              {
+                "id": "26e0a4d8-cc50-424c-824f-06fdc6818a50",
+                "origine": "MANUELLE",
+                "id_type_relation": "7a3339ed-ea35-4eba-81ed-86f48e9657aa",
+                "id_personne_cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+                "id_personne_source": "44ceb9a9-ef5f-43df-b457-41493e534333"
+              },
+              {
+                "id": "2d94a578-c622-4f87-bd02-853e331227c4",
+                "origine": "MANUELLE",
+                "id_type_relation": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b",
+                "id_personne_cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "id_personne_source": "f17e857f-4eae-43bf-974b-ea04e23a9876"
+              },
+              {
+                "id": "a94084e8-c04a-4f90-a3fa-43ab4e4588d1",
+                "origine": "MANUELLE",
+                "id_type_relation": "50d7c885-750e-4683-bf18-092db80a85d8",
+                "id_personne_cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "id_personne_source": "700f9457-35d2-486f-acfb-66e9d27fec32"
+              },
+              {
+                "id": "cdf275aa-6a86-485e-a77a-f25756744f00",
+                "origine": "MANUELLE",
+                "id_type_relation": "7a3339ed-ea35-4eba-81ed-86f48e9657aa",
+                "id_personne_cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+                "id_personne_source": "e4f420f1-471a-495d-8115-59a0f35232e2"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "actor": "MEMBRE",
+      "url": "/api/tetiarana/corrections/1a3098f5-d87e-4b5a-affc-dc80267e8f24/decision",
+      "method": "POST",
+      "status": 403,
+      "durationMs": 683,
+      "body": {
+        "success": false,
+        "code": "TETIARANA_FORBIDDEN",
+        "message": "Accès interdit."
+      }
+    },
+    {
+      "actor": "BUREAU_ZANAKA_AMPIELEZANA",
+      "url": "/api/tetiarana/corrections/1a3098f5-d87e-4b5a-affc-dc80267e8f24/decision",
+      "method": "POST",
+      "status": 403,
+      "durationMs": 719,
+      "body": {
+        "success": false,
+        "code": "TETIARANA_FORBIDDEN",
+        "message": "Accès interdit."
+      }
+    }
+  ],
+  "fixtures": {
+    "accounts": [
+      {
+        "role": "ADMIN",
+        "authId": "8a252c47-40af-4a19-8f30-a0ef66068ba6",
+        "personId": "e585f564-176e-4919-80e9-8455ab2a06ea",
+        "id": "d7a994ec-112a-418d-a4a6-cb7f092abbc0",
+        "suspended": true,
+        "authBanned": true
+      },
+      {
+        "role": "PASTEUR",
+        "authId": "59f26cd7-fb15-4352-85c1-514f91ad4ba4",
+        "personId": "f9db5800-0825-4f8e-b94e-81d2e18a5d52",
+        "id": "f4c86240-8e62-496f-b549-d74a39751c06",
+        "suspended": true,
+        "authBanned": true
+      },
+      {
+        "role": "MEMBRE",
+        "authId": "5fade979-da5b-4260-9ff9-be6f011d3d14",
+        "personId": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "id": "c187cf41-3250-418f-9109-280acf8b748e",
+        "suspended": true,
+        "authBanned": true
+      },
+      {
+        "role": "MEMBRE",
+        "authId": "1124c731-6f5b-4a21-ad52-ceeec359ad2c",
+        "personId": "a62a2fca-872b-42b2-89a5-f8478b6fef3d",
+        "id": "13514fd1-9ba5-49c3-b003-cd494f0be8e5",
+        "suspended": true,
+        "authBanned": true
+      },
+      {
+        "role": "BUREAU_ZANAKA_AMPIELEZANA",
+        "authId": "82253334-f968-4505-aae9-cefd5ec733cb",
+        "personId": "120cece0-ef82-4fce-bb49-22f7e0c47fe5",
+        "id": "ba7dd0eb-a4a2-43c5-a855-285ae514da41",
+        "suspended": true,
+        "authBanned": true
+      }
+    ],
+    "people": [
+      {
+        "id": "e585f564-176e-4919-80e9-8455ab2a06ea",
+        "label": "COMPTE_ADMIN_1"
+      },
+      {
+        "id": "f9db5800-0825-4f8e-b94e-81d2e18a5d52",
+        "label": "COMPTE_PASTEUR_2"
+      },
+      {
+        "id": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "label": "COMPTE_MEMBRE_3"
+      },
+      {
+        "id": "a62a2fca-872b-42b2-89a5-f8478b6fef3d",
+        "label": "COMPTE_MEMBRE_4"
+      },
+      {
+        "id": "120cece0-ef82-4fce-bb49-22f7e0c47fe5",
+        "label": "COMPTE_BUREAU_ZANAKA_AMPIELEZANA_5"
+      },
+      {
+        "id": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+        "label": "PERE"
+      },
+      {
+        "id": "700f9457-35d2-486f-acfb-66e9d27fec32",
+        "label": "ENFANT_A"
+      },
+      {
+        "id": "e4f420f1-471a-495d-8115-59a0f35232e2",
+        "label": "CONJOINT_A"
+      },
+      {
+        "id": "5dca4cc0-651b-40fc-a50f-965baa900a49",
+        "label": "SANS_RELATION"
+      }
+    ],
+    "relations": [
+      {
+        "id": "2d94a578-c622-4f87-bd02-853e331227c4",
+        "source": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+        "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "type": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b"
+      },
+      {
+        "id": "1708c769-6698-4a97-a607-12b7a977db8c",
+        "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "cible": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+        "type": "50d7c885-750e-4683-bf18-092db80a85d8"
+      },
+      {
+        "id": "083dc1bd-8664-4cab-bd54-3a150fbca170",
+        "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+        "type": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b"
+      },
+      {
+        "id": "a94084e8-c04a-4f90-a3fa-43ab4e4588d1",
+        "source": "700f9457-35d2-486f-acfb-66e9d27fec32",
+        "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "type": "50d7c885-750e-4683-bf18-092db80a85d8"
+      },
+      {
+        "id": "cd4163cd-d31b-4e4b-b107-ae4241fd71a4",
+        "source": "e4f420f1-471a-495d-8115-59a0f35232e2",
+        "cible": "700f9457-35d2-486f-acfb-66e9d27fec32",
+        "type": "0cf21d99-4c9e-4514-bf7e-87c484b9ea5b"
+      },
+      {
+        "id": "bfeee223-f294-4d83-b487-e03d732b0a8b",
+        "source": "700f9457-35d2-486f-acfb-66e9d27fec32",
+        "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+        "type": "50d7c885-750e-4683-bf18-092db80a85d8"
+      },
+      {
+        "id": "26e0a4d8-cc50-424c-824f-06fdc6818a50",
+        "source": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "cible": "e4f420f1-471a-495d-8115-59a0f35232e2",
+        "type": "7a3339ed-ea35-4eba-81ed-86f48e9657aa"
+      },
+      {
+        "id": "cdf275aa-6a86-485e-a77a-f25756744f00",
+        "source": "e4f420f1-471a-495d-8115-59a0f35232e2",
+        "cible": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "type": "7a3339ed-ea35-4eba-81ed-86f48e9657aa"
+      }
+    ],
+    "photos": [
+      {
+        "personId": "44ceb9a9-ef5f-43df-b457-41493e534333",
+        "path": "personnes/44ceb9a9-ef5f-43df-b457-41493e534333/af859601-fa52-4674-afe8-be3136246b74.webp"
+      },
+      {
+        "personId": "e4f420f1-471a-495d-8115-59a0f35232e2",
+        "path": "personnes/e4f420f1-471a-495d-8115-59a0f35232e2/536189a7-3c09-4906-97ce-9735e8fba19c.webp"
+      }
+    ],
+    "corrections": [
+      "1a3098f5-d87e-4b5a-affc-dc80267e8f24"
+    ]
+  },
+  "runtime": {
+    "role": "postgres",
+    "rolsuper": false,
+    "rolbypassrls": true
+  },
+  "untouchedBefore": {
+    "tetiarana_relation_generee": {
+      "n": 4,
+      "hash": "61770ef0309b86e83648d0c3094c8381"
+    },
+    "tetiarana_justification": {
+      "n": 4,
+      "hash": "ef5f3503181d49119d036ce58c3f7078"
+    },
+    "relation_personne_justification": {
+      "n": 38,
+      "hash": "c15b5fa39e2c47a63eef52b639f962d3"
+    },
+    "tetiarana_intention_initialisation": {
+      "n": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "formerIds": [
+    "4208ec9a-b930-44d1-8701-af7d58a2fa20",
+    "f71c7fd6-8829-46b0-b9fc-64473203a819",
+    "8342c601-f991-4ea2-b40b-9c1ce75d34d5",
+    "0bbe1b02-a726-49a8-970b-0193a9767263",
+    "695f09fa-3f3d-4f8c-8209-a20754f19ab7",
+    "306cf745-82ab-471b-9fff-9434488dec43",
+    "319fa0a3-1394-476c-a965-59f0a82f36f4"
+  ],
+  "formerAccountsBefore": [
+    {
+      "id": "4208ec9a-b930-44d1-8701-af7d58a2fa20",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "f71c7fd6-8829-46b0-b9fc-64473203a819",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "8342c601-f991-4ea2-b40b-9c1ce75d34d5",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "0bbe1b02-a726-49a8-970b-0193a9767263",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "695f09fa-3f3d-4f8c-8209-a20754f19ab7",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "306cf745-82ab-471b-9fff-9434488dec43",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "319fa0a3-1394-476c-a965-59f0a82f36f4",
+      "statut": "SUSPENDU"
+    }
+  ],
+  "referenceLot": "GEN010T-fa7d4a49",
+  "small": {
+    "root": "44ceb9a9-ef5f-43df-b457-41493e534333",
+    "PERE": "f17e857f-4eae-43bf-974b-ea04e23a9876",
+    "ENFANT_A": "700f9457-35d2-486f-acfb-66e9d27fec32",
+    "CONJOINT_A": "e4f420f1-471a-495d-8115-59a0f35232e2",
+    "SANS_RELATION": "5dca4cc0-651b-40fc-a50f-965baa900a49"
+  },
+  "engineOK": true,
+  "completed": true,
+  "preservation": {
+    "personne": true,
+    "element": true,
+    "relation_personne": true,
+    "compte_membre": true,
+    "tetiarana_association": true,
+    "photos_personne": true,
+    "tetiarana_confidentialite": true,
+    "tetiarana_confidentialite_historique": true,
+    "tetiarana_correction": true,
+    "tetiarana_correction_evenement": true,
+    "tetiarana_correction_commande": true,
+    "tetiarana_correction_piece": true,
+    "tetiarana_operation": true,
+    "tetiarana_historique": true
+  },
+  "untouchedAfter": {
+    "tetiarana_relation_generee": {
+      "n": 4,
+      "hash": "61770ef0309b86e83648d0c3094c8381",
+      "identique": true
+    },
+    "tetiarana_justification": {
+      "n": 4,
+      "hash": "ef5f3503181d49119d036ce58c3f7078",
+      "identique": true
+    },
+    "relation_personne_justification": {
+      "n": 38,
+      "hash": "c15b5fa39e2c47a63eef52b639f962d3",
+      "identique": true
+    },
+    "tetiarana_intention_initialisation": {
+      "n": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e",
+      "identique": true
+    }
+  },
+  "accountsFinal": [
+    {
+      "id": "d7a994ec-112a-418d-a4a6-cb7f092abbc0",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "f4c86240-8e62-496f-b549-d74a39751c06",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "c187cf41-3250-418f-9109-280acf8b748e",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "13514fd1-9ba5-49c3-b003-cd494f0be8e5",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "ba7dd0eb-a4a2-43c5-a855-285ae514da41",
+      "statut": "SUSPENDU"
+    }
+  ],
+  "authFinal": [
+    {
+      "id": "8a252c47-40af-4a19-8f30-a0ef66068ba6",
+      "banned_until": "2036-12-13T16:00:26.728Z"
+    },
+    {
+      "id": "59f26cd7-fb15-4352-85c1-514f91ad4ba4",
+      "banned_until": "2036-12-13T16:00:27.393Z"
+    },
+    {
+      "id": "5fade979-da5b-4260-9ff9-be6f011d3d14",
+      "banned_until": "2036-12-13T16:00:28.072Z"
+    },
+    {
+      "id": "1124c731-6f5b-4a21-ad52-ceeec359ad2c",
+      "banned_until": "2036-12-13T16:00:29.137Z"
+    },
+    {
+      "id": "82253334-f968-4505-aae9-cefd5ec733cb",
+      "banned_until": "2036-12-13T16:00:30.117Z"
+    }
+  ],
+  "formerAccountsAfter": [
+    {
+      "id": "4208ec9a-b930-44d1-8701-af7d58a2fa20",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "f71c7fd6-8829-46b0-b9fc-64473203a819",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "8342c601-f991-4ea2-b40b-9c1ce75d34d5",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "0bbe1b02-a726-49a8-970b-0193a9767263",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "695f09fa-3f3d-4f8c-8209-a20754f19ab7",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "306cf745-82ab-471b-9fff-9434488dec43",
+      "statut": "SUSPENDU"
+    },
+    {
+      "id": "319fa0a3-1394-476c-a965-59f0a82f36f4",
+      "statut": "SUSPENDU"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "fin": "2026-12-16T16:00:31.719Z"
+}

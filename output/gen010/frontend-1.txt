@@ -1,0 +1,57 @@
+✔ 03B formulaire intégré : création par défaut, rappel, sélection possible et conservation du formulaire parent (30.9054ms)
+✔ 03B représentant non enregistré : proposition explicite sans requête ni seconde fiche (2.6276ms)
+✔ 03B annulation et fiche existante : aucune mutation ; MEMBRE ne contourne pas les protections (2.2328ms)
+✔ 03B double soumission et réponse perdue : commande unique conservée, reprise sans nouvelle clé (16.8795ms)
+✔ 03B inscription : déclaration seulement sur proposition, marquage lié au niveau et seconde déclaration bloquée (107.5566ms)
+✔ 03B déclarations FR/MG nouvelles en parité et sans stockage persistant (39.7767ms)
+✔ 03B fiche existante ADMIN : identité humaine et PIN requis, PIN effacé après opération (2.3265ms)
+✔ 03D libellé, aide et messages A/B/C reflètent seulement les états existants (1.891ms)
+✔ 03D MEMBRE avec fiche existante : restriction conservée, aucune promesse d’association (0.7039ms)
+✔ 03D textes FR/MG présents et conformes aux libellés demandés (26.0672ms)
+✔ données API dynamiques, UUID, champs et pagination initiale de huit lignes conservés (15.2605ms)
+✔ recherche locale par nom, prénom, nom d’usage et appellation, sans nouvel appel API (5.6774ms)
+✔ filtres hiérarchiques, réinitialisation des descendants et remise à zéro préservés (4.6561ms)
+✔ pagination existante : pages, bornes, retour et recherche reviennent aux résultats attendus (5.7264ms)
+✔ actions et rôles conservés sur tableau et cartes, sans menu métier ajouté (4.6045ms)
+✔ statuts de vie : libellé réel conservé, badges neutres pour absence ou statut de compte (41.9328ms)
+✔ chargement, erreur et absence de résultat conservent leurs messages (2.2983ms)
+✔ FR/MG : libellés existants réutilisés, noms longs et rattachements complets conservés (2.2139ms)
+✔ canevas unique : cinq niveaux simultanés, fratrie et deux conjoints, identités uniques (57.1786ms)
+✔ positions de cartes sans chevauchement pour familles larges et noms longs (3.5566ms)
+✖ chemins multiples et cycles : aucune copie de personne, arêtes conservées et signalées (3.0937ms)
+✔ frontières fusionnées, curseurs indépendants et masquage effaçant tout graphe ancien (2.5391ms)
+✔ réduction locale et générations ne modifient pas les relations chargées (1.086ms)
+✔ FR/MG, retour interne sécurisé et absence de données illustratives (89.4458ms)
+✔ annuaire cinq colonnes, deux accès, formulaire existant et routes compatibles (6.1904ms)
+✔ sidebar fusionnée sans accès public nouveau et aucun sélecteur de modes généalogiques (4.49ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1640.9451
+
+✖ failing tests:
+
+test at src\pages\tetiarana\gen010.test.mjs:8:1
+✖ chemins multiples et cycles : aucune copie de personne, arêtes conservées et signalées (3.0937ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  11 !== 46
+  
+      at TestContext.<anonymous> (file:///E:/FJKM%20FALIMANJAKA/frontend_pitikorana/src/pages/tetiarana/gen010.test.mjs:8:402)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 11,
+    expected: 46,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,22 @@
+
+DECLARE kind text; parent_kind text; child_kind text;
+BEGIN
+ SELECT t.code INTO kind FROM type_element t WHERE t.id=NEW.id_type_element;
+ IF kind IN ('RAZAMBE','TARANAKA','SAMPANA') THEN
+  IF NEW.rattachement_sup=NEW.id THEN RAISE EXCEPTION 'TETIARANA_HIERARCHIE: cycle'; END IF;
+  SELECT t.code INTO parent_kind FROM element e JOIN type_element t ON t.id=e.id_type_element WHERE e.id=NEW.rattachement_sup;
+  IF (kind='RAZAMBE' AND NEW.rattachement_sup IS NOT NULL)
+   OR (kind='TARANAKA' AND parent_kind IS DISTINCT FROM 'RAZAMBE')
+   OR (kind='SAMPANA' AND parent_kind IS DISTINCT FROM 'TARANAKA') THEN
+   RAISE EXCEPTION 'TETIARANA_HIERARCHIE: classement incompatible';
+  END IF;
+  FOR child_kind IN SELECT t.code FROM element e JOIN type_element t ON t.id=e.id_type_element WHERE e.rattachement_sup=NEW.id LOOP
+   IF NOT ((kind='RAZAMBE' AND child_kind='TARANAKA') OR (kind='TARANAKA' AND child_kind='SAMPANA')) THEN
+    RAISE EXCEPTION 'TETIARANA_HIERARCHIE: classement enfant incompatible';
+   END IF;
+  END LOOP;
+ ELSIF EXISTS(SELECT 1 FROM tetiarana_association a WHERE a.element_id=NEW.id) OR EXISTS(SELECT 1 FROM element ch JOIN type_element ct ON ct.id=ch.id_type_element WHERE ch.rattachement_sup=NEW.id AND ct.code IN ('RAZAMBE','TARANAKA','SAMPANA')) THEN
+  RAISE EXCEPTION 'TETIARANA_HIERARCHIE: association hors classement';
+ END IF;
+ RETURN NEW;
+END 

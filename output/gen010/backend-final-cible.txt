@@ -1,0 +1,15 @@
+✔ graphe simultané : ascendants, descendants, demi-fratrie et unions distinctes sans parents inventés (3.4773ms)
+✔ frontière progressive bornée, appartenance contrôlée et identifiants invalides refusés (1.7926ms)
+✔ 404 corrigé : racine visible seule, aucune frontière, relation, classification ou indice secret (2.1462ms)
+✔ identité protégée reste refusée ; ADMIN/PASTEUR conservent leurs droits existants (1.814ms)
+✔ compatibilité des anciens modes : racine protégée rendue seule avant tout voisinage (1.7932ms)
+✔ contrat latéral réel : parents partagés seulement, visibilité des deux extrémités, pagination avant jointures (13.4367ms)
+✔ photos des nœuds : règles de confidentialité existantes avant signature, aucun chemin privé retourné (2.5708ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.1777

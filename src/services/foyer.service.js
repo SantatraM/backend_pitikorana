@@ -1,3 +1,4 @@
+import {privatePersonSql} from './tetiaranaPrivacy.js';
 import database from "../config/db.js";
 import { getFoyerFormePersonne, getFoyerPersonne } from "./personne.service.js";
 
@@ -305,6 +306,8 @@ export async function listFoyersSelection(query = {}, client = database) {
     WHERE f.statut = 'ACTIF'
       AND f.type_foyer IN ('COUPLE', 'MONOPARENTAL')
       AND p1.id IS NOT NULL
+      AND ${privatePersonSql('p1.id',true)}
+      AND (p2.id IS NULL OR ${privatePersonSql('p2.id',true)})
       AND (f.type_foyer = 'MONOPARENTAL' OR p2.id IS NOT NULL)`;
 
   if (recherche) {

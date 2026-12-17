@@ -1,0 +1,2005 @@
+{
+  "debut": "2026-12-16T08:53:07.130Z",
+  "phase": "GEN-009B-POSTMIGRATION",
+  "checks": [
+    {
+      "name": "CIBLE_TEST_ET_TLS",
+      "pass": true
+    },
+    {
+      "name": "SIX_TABLES",
+      "pass": true
+    },
+    {
+      "name": "RLS_ACTIVE_BROWSER_READ_REFUSE",
+      "pass": true
+    },
+    {
+      "name": "RUNTIME_TABLES_READ_WRITE",
+      "pass": true
+    },
+    {
+      "name": "CONTRAINTES_PK_FK_CHECK",
+      "pass": true
+    },
+    {
+      "name": "INDEXES",
+      "pass": true
+    },
+    {
+      "name": "QUATRE_TRIGGERS_ACTIFS",
+      "pass": true
+    },
+    {
+      "name": "TROIS_CORPS_SQL43",
+      "pass": true
+    },
+    {
+      "name": "FONCTIONS_INVOKER_PROTEGEES",
+      "pass": true
+    },
+    {
+      "name": "VERSIONS_INTENTIONS_1_ET_2",
+      "pass": true
+    },
+    {
+      "name": "INTEGRITE_ASSOCIATIONS_ET_AUTO_RELATIONS",
+      "pass": true
+    },
+    {
+      "name": "DONNEES_STABLES_PENDANT_CONTROLE",
+      "pass": true
+    },
+    {
+      "name": "EMPREINTES_HISTORIQUES_GEN009A",
+      "pass": true
+    },
+    {
+      "name": "DEFINITIONS_25_CONTRAINTES",
+      "pass": true
+    },
+    {
+      "name": "DEFINITIONS_11_INDEX",
+      "pass": true
+    },
+    {
+      "name": "DEFINITIONS_4_TRIGGERS",
+      "pass": true
+    },
+    {
+      "name": "LU_AT_CONSERVEE",
+      "pass": true
+    },
+    {
+      "name": "AUCUN_DROIT_BROWSER_OU_POLITIQUE",
+      "pass": true
+    },
+    {
+      "name": "VERIFICATEUR_CONSOLIDE_CORPS",
+      "pass": true
+    }
+  ],
+  "readOnly": true,
+  "writes": 0,
+  "target": {
+    "environnement": "SUPABASE_TEST_EXCLUSIF",
+    "reference": "VAO-TEST-005Q validée, utilisée par GEN-005D-R4",
+    "configurationSha": "9f975f279bf301340930adc01b3f0e1e76a221ba006fa5647cbc750adade3a95",
+    "connexionSha": "7b5daef08a9079296c539b2d5a058b2fe66c86f168bd4e6d5f7301f7cbeff953",
+    "caIdentique": true
+  },
+  "runtime": {
+    "role": "postgres",
+    "rolsuper": false,
+    "rolbypassrls": true,
+    "read_only": "on"
+  },
+  "sql43_sha256": "d85702c970ee6db625d8fc7ff99731cec4cbb8aa4e06cdf91037f03d25e85ef3",
+  "tables": [
+    {
+      "relname": "tetiarana_confidentialite",
+      "relrowsecurity": true,
+      "owner": "postgres",
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "anon_select": false,
+      "browser_select": false
+    },
+    {
+      "relname": "tetiarana_confidentialite_historique",
+      "relrowsecurity": true,
+      "owner": "postgres",
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "anon_select": false,
+      "browser_select": false
+    },
+    {
+      "relname": "tetiarana_correction",
+      "relrowsecurity": true,
+      "owner": "postgres",
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "anon_select": false,
+      "browser_select": false
+    },
+    {
+      "relname": "tetiarana_correction_commande",
+      "relrowsecurity": true,
+      "owner": "postgres",
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "anon_select": false,
+      "browser_select": false
+    },
+    {
+      "relname": "tetiarana_correction_evenement",
+      "relrowsecurity": true,
+      "owner": "postgres",
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "anon_select": false,
+      "browser_select": false
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "relrowsecurity": true,
+      "owner": "postgres",
+      "runtime_select": true,
+      "runtime_insert": true,
+      "runtime_update": true,
+      "anon_select": false,
+      "browser_select": false
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "tetiarana_confidentialite",
+      "column_name": "personne_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite",
+      "column_name": "identite_visible",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite",
+      "column_name": "relations_visibles",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite",
+      "column_name": "revision",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "column_name": "personne_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "column_name": "acteur_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "column_name": "avant",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "column_name": "apres",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "demandeur_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "personne_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "nature",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "proposition",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "avant",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "motif",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "statut",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'EN_ATTENTE'::character varying",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "revision",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": "1",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_commande",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_commande",
+      "column_name": "acteur_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_commande",
+      "column_name": "empreinte",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_commande",
+      "column_name": "resultat",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_commande",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "correction_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "acteur_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "action",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "avant",
+      "data_type": "jsonb",
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "apres",
+      "data_type": "jsonb",
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "motif",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "column_name": "lu_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "correction_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "auteur_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "nom",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "mime",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "taille",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "contenu",
+      "data_type": "bytea",
+      "is_nullable": "NO",
+      "column_default": null,
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()",
+      "is_identity": "NO"
+    }
+  ],
+  "constraints": [
+    {
+      "relname": "tetiarana_confidentialite",
+      "conname": "tetiarana_confidentialite_personne_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (personne_id) REFERENCES personne(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_confidentialite",
+      "conname": "tetiarana_confidentialite_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (personne_id)"
+    },
+    {
+      "relname": "tetiarana_confidentialite",
+      "conname": "tetiarana_confidentialite_revision_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK ((revision > 0))"
+    },
+    {
+      "relname": "tetiarana_confidentialite_historique",
+      "conname": "tetiarana_confidentialite_historique_acteur_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (acteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_confidentialite_historique",
+      "conname": "tetiarana_confidentialite_historique_personne_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (personne_id) REFERENCES personne(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_confidentialite_historique",
+      "conname": "tetiarana_confidentialite_historique_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_demandeur_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (demandeur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_motif_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((length(motif) >= 1) AND (length(motif) <= 4000)))"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_nature_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((nature)::text = ANY ((ARRAY['IDENTITE'::character varying, 'AJOUT_FILIATION'::character varying, 'RETRAIT_FILIATION'::character varying, 'INFORMATION'::character varying])::text[])))"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_personne_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (personne_id) REFERENCES personne(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_proposition_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK ((jsonb_typeof(proposition) = 'object'::text))"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_revision_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK ((revision > 0))"
+    },
+    {
+      "relname": "tetiarana_correction",
+      "conname": "tetiarana_correction_statut_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((statut)::text = ANY ((ARRAY['EN_ATTENTE'::character varying, 'COMPLEMENT_DEMANDE'::character varying, 'ACCEPTEE'::character varying, 'REFUSEE'::character varying])::text[])))"
+    },
+    {
+      "relname": "tetiarana_correction_commande",
+      "conname": "tetiarana_correction_commande_acteur_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (acteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_correction_commande",
+      "conname": "tetiarana_correction_commande_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "tetiarana_correction_evenement",
+      "conname": "tetiarana_correction_evenement_acteur_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (acteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_correction_evenement",
+      "conname": "tetiarana_correction_evenement_correction_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (correction_id) REFERENCES tetiarana_correction(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_correction_evenement",
+      "conname": "tetiarana_correction_evenement_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "conname": "tetiarana_correction_piece_auteur_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (auteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "conname": "tetiarana_correction_piece_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK ((octet_length(contenu) = taille))"
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "conname": "tetiarana_correction_piece_correction_id_fkey",
+      "contype": "f",
+      "convalidated": true,
+      "definition": "FOREIGN KEY (correction_id) REFERENCES tetiarana_correction(id) ON DELETE RESTRICT"
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "conname": "tetiarana_correction_piece_mime_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((mime)::text = ANY ((ARRAY['image/jpeg'::character varying, 'image/png'::character varying, 'application/pdf'::character varying])::text[])))"
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "conname": "tetiarana_correction_piece_pkey",
+      "contype": "p",
+      "convalidated": true,
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "conname": "tetiarana_correction_piece_taille_check",
+      "contype": "c",
+      "convalidated": true,
+      "definition": "CHECK (((taille >= 1) AND (taille <= 10485760)))"
+    }
+  ],
+  "indexes": [
+    {
+      "table_name": "tetiarana_confidentialite",
+      "name": "tetiarana_confidentialite_pkey",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE UNIQUE INDEX tetiarana_confidentialite_pkey ON public.tetiarana_confidentialite USING btree (personne_id)"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "name": "tetiarana_confidentialite_historique_personne",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE INDEX tetiarana_confidentialite_historique_personne ON public.tetiarana_confidentialite_historique USING btree (personne_id, id)"
+    },
+    {
+      "table_name": "tetiarana_confidentialite_historique",
+      "name": "tetiarana_confidentialite_historique_pkey",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE UNIQUE INDEX tetiarana_confidentialite_historique_pkey ON public.tetiarana_confidentialite_historique USING btree (id)"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "name": "tetiarana_correction_demandeur",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE INDEX tetiarana_correction_demandeur ON public.tetiarana_correction USING btree (demandeur_id, created_at DESC, id)"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "name": "tetiarana_correction_pkey",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE UNIQUE INDEX tetiarana_correction_pkey ON public.tetiarana_correction USING btree (id)"
+    },
+    {
+      "table_name": "tetiarana_correction",
+      "name": "tetiarana_correction_traitement",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE INDEX tetiarana_correction_traitement ON public.tetiarana_correction USING btree (statut, created_at DESC, id)"
+    },
+    {
+      "table_name": "tetiarana_correction_commande",
+      "name": "tetiarana_correction_commande_pkey",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE UNIQUE INDEX tetiarana_correction_commande_pkey ON public.tetiarana_correction_commande USING btree (id)"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "name": "tetiarana_correction_evenement_dossier",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE INDEX tetiarana_correction_evenement_dossier ON public.tetiarana_correction_evenement USING btree (correction_id, id)"
+    },
+    {
+      "table_name": "tetiarana_correction_evenement",
+      "name": "tetiarana_correction_evenement_pkey",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE UNIQUE INDEX tetiarana_correction_evenement_pkey ON public.tetiarana_correction_evenement USING btree (id)"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "name": "tetiarana_correction_piece_dossier",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE INDEX tetiarana_correction_piece_dossier ON public.tetiarana_correction_piece USING btree (correction_id, created_at, id)"
+    },
+    {
+      "table_name": "tetiarana_correction_piece",
+      "name": "tetiarana_correction_piece_pkey",
+      "indisvalid": true,
+      "indisready": true,
+      "definition": "CREATE UNIQUE INDEX tetiarana_correction_piece_pkey ON public.tetiarana_correction_piece USING btree (id)"
+    }
+  ],
+  "triggers": [
+    {
+      "tgname": "tetiarana_confidentialite_immuable",
+      "tgenabled": "O",
+      "definition": "CREATE TRIGGER tetiarana_confidentialite_immuable BEFORE DELETE OR UPDATE ON public.tetiarana_confidentialite_historique FOR EACH ROW EXECUTE FUNCTION tetiarana_document_immuable()"
+    },
+    {
+      "tgname": "tetiarana_evenement_immuable",
+      "tgenabled": "O",
+      "definition": "CREATE TRIGGER tetiarana_evenement_immuable BEFORE DELETE OR UPDATE ON public.tetiarana_correction_evenement FOR EACH ROW EXECUTE FUNCTION tetiarana_document_immuable()"
+    },
+    {
+      "tgname": "tetiarana_hierarchie_protegee",
+      "tgenabled": "O",
+      "definition": "CREATE TRIGGER tetiarana_hierarchie_protegee BEFORE UPDATE OF rattachement_sup, id_type_element ON public.element FOR EACH ROW EXECUTE FUNCTION tetiarana_proteger_hierarchie()"
+    },
+    {
+      "tgname": "tetiarana_piece_immuable",
+      "tgenabled": "O",
+      "definition": "CREATE TRIGGER tetiarana_piece_immuable BEFORE DELETE OR UPDATE ON public.tetiarana_correction_piece FOR EACH ROW EXECUTE FUNCTION tetiarana_document_immuable()"
+    }
+  ],
+  "functions": [
+    {
+      "signature": "tetiarana_document_immuable()",
+      "oid": 36255,
+      "prosecdef": false,
+      "proconfig": [
+        "search_path=public, pg_temp"
+      ],
+      "owner": "postgres",
+      "proacl": "{postgres=X/postgres,service_role=X/postgres}",
+      "runtime_execute": true,
+      "anon_execute": false,
+      "browser_execute": false,
+      "expectedSha": "abbdf6098e21348b596f711dd3612f7c1aa20f9adcde07190b9e0f87b5dffa34",
+      "rawSha": "91d33f8a7e6a51123c00840ac902118ccb965c08066d9e3697b42315a27daf2f",
+      "normalizedSha": "abbdf6098e21348b596f711dd3612f7c1aa20f9adcde07190b9e0f87b5dffa34"
+    },
+    {
+      "signature": "tetiarana_person_visible(uuid,boolean)",
+      "oid": 36258,
+      "prosecdef": false,
+      "proconfig": [
+        "search_path=public, pg_temp"
+      ],
+      "owner": "postgres",
+      "proacl": "{postgres=X/postgres,service_role=X/postgres}",
+      "runtime_execute": true,
+      "anon_execute": false,
+      "browser_execute": false,
+      "expectedSha": "7dc2249ba085ce1be1b65f0e253da569ea7b7549443739d76160306c80d9c6c2",
+      "rawSha": "f58576f95126c32a7ec05c86822b19322e39d607e8597654d2d96857cbb541ce",
+      "normalizedSha": "7dc2249ba085ce1be1b65f0e253da569ea7b7549443739d76160306c80d9c6c2"
+    },
+    {
+      "signature": "tetiarana_proteger_hierarchie()",
+      "oid": 34577,
+      "prosecdef": false,
+      "proconfig": [
+        "search_path=public, pg_temp"
+      ],
+      "owner": "postgres",
+      "proacl": "{postgres=X/postgres,service_role=X/postgres}",
+      "runtime_execute": true,
+      "anon_execute": false,
+      "browser_execute": false,
+      "expectedSha": "3d5b41e909058f08eb20b343bd64d16a3e4168363365d3c94655a7f78b5698a5",
+      "rawSha": "1e231d0188dcaba5add20b847d40b52a09a85774d1b332f032142d21f6af248a",
+      "normalizedSha": "3d5b41e909058f08eb20b343bd64d16a3e4168363365d3c94655a7f78b5698a5"
+    }
+  ],
+  "versionConstraints": [
+    {
+      "conname": "tetiarana_intention_initialisation_version_commande_check",
+      "definition": "CHECK ((version_commande = ANY (ARRAY[1, 2])))"
+    }
+  ],
+  "versions": [],
+  "integrity": {
+    "personnes": 57,
+    "elements": 17,
+    "relations": 64,
+    "associations": 6,
+    "paires_historiques": 4,
+    "justifications": 4,
+    "associations_orphelines": 0,
+    "auto_relations": 0,
+    "empreinte_relations": "a502df7903dd471aa0ffe181ee3168cd",
+    "empreinte_associations": "98df4583abbf78b8ca4a062cfa360208"
+  },
+  "allRights": [
+    {
+      "relname": "tetiarana_confidentialite",
+      "rolname": "anon",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_confidentialite",
+      "rolname": "authenticated",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_confidentialite",
+      "rolname": "postgres",
+      "read": true,
+      "insert": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "relname": "tetiarana_confidentialite_historique",
+      "rolname": "anon",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_confidentialite_historique",
+      "rolname": "authenticated",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_confidentialite_historique",
+      "rolname": "postgres",
+      "read": true,
+      "insert": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "relname": "tetiarana_correction",
+      "rolname": "anon",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction",
+      "rolname": "authenticated",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction",
+      "rolname": "postgres",
+      "read": true,
+      "insert": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "relname": "tetiarana_correction_commande",
+      "rolname": "anon",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction_commande",
+      "rolname": "authenticated",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction_commande",
+      "rolname": "postgres",
+      "read": true,
+      "insert": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "relname": "tetiarana_correction_evenement",
+      "rolname": "anon",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction_evenement",
+      "rolname": "authenticated",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction_evenement",
+      "rolname": "postgres",
+      "read": true,
+      "insert": true,
+      "update": true,
+      "delete": true
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "rolname": "anon",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "rolname": "authenticated",
+      "read": false,
+      "insert": false,
+      "update": false,
+      "delete": false
+    },
+    {
+      "relname": "tetiarana_correction_piece",
+      "rolname": "postgres",
+      "read": true,
+      "insert": true,
+      "update": true,
+      "delete": true
+    }
+  ],
+  "policies": [],
+  "missingTable": {
+    "relation": "tetiarana_confidentialite_historique"
+  },
+  "verificateur": {
+    "executed": true,
+    "selectResults": 30,
+    "corps": [
+      {
+        "lu_at_conservee": true
+      }
+    ],
+    "fichier": "docs/modules/tetiarana-gen009r-verifications.sql",
+    "resultats": [
+      [
+        {
+          "base": "postgres",
+          "acteur": "postgres",
+          "version_postgresql": "17.6"
+        }
+      ],
+      [
+        {
+          "personnes": "57"
+        }
+      ],
+      [
+        {
+          "elements": "17"
+        }
+      ],
+      [
+        {
+          "associations": "6"
+        }
+      ],
+      [
+        {
+          "relations": "64",
+          "empreinte_relations": "a502df7903dd471aa0ffe181ee3168cd"
+        }
+      ],
+      [
+        {
+          "justifications_classement": "4"
+        }
+      ],
+      [
+        {
+          "paires_historiques": "4"
+        }
+      ],
+      [],
+      [
+        {
+          "nspname": "public",
+          "relname": "tetiarana_confidentialite",
+          "relrowsecurity": true,
+          "lecture_runtime": true,
+          "insertion_runtime": true,
+          "lecture_anon": false,
+          "lecture_browser": false
+        },
+        {
+          "nspname": "public",
+          "relname": "tetiarana_confidentialite_historique",
+          "relrowsecurity": true,
+          "lecture_runtime": true,
+          "insertion_runtime": true,
+          "lecture_anon": false,
+          "lecture_browser": false
+        },
+        {
+          "nspname": "public",
+          "relname": "tetiarana_correction",
+          "relrowsecurity": true,
+          "lecture_runtime": true,
+          "insertion_runtime": true,
+          "lecture_anon": false,
+          "lecture_browser": false
+        },
+        {
+          "nspname": "public",
+          "relname": "tetiarana_correction_commande",
+          "relrowsecurity": true,
+          "lecture_runtime": true,
+          "insertion_runtime": true,
+          "lecture_anon": false,
+          "lecture_browser": false
+        },
+        {
+          "nspname": "public",
+          "relname": "tetiarana_correction_evenement",
+          "relrowsecurity": true,
+          "lecture_runtime": true,
+          "insertion_runtime": true,
+          "lecture_anon": false,
+          "lecture_browser": false
+        },
+        {
+          "nspname": "public",
+          "relname": "tetiarana_correction_piece",
+          "relrowsecurity": true,
+          "lecture_runtime": true,
+          "insertion_runtime": true,
+          "lecture_anon": false,
+          "lecture_browser": false
+        }
+      ],
+      [
+        {
+          "oid": 36255,
+          "proname": "tetiarana_document_immuable",
+          "proprietaire": "postgres",
+          "prosecdef": false,
+          "proconfig": [
+            "search_path=public, pg_temp"
+          ],
+          "proacl": "{postgres=X/postgres,service_role=X/postgres}",
+          "executable_runtime": true,
+          "definition": "CREATE OR REPLACE FUNCTION public.tetiarana_document_immuable()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'public', 'pg_temp'\nAS $function$\r\nBEGIN\r\n RAISE EXCEPTION 'TETIARANA_IMMUABLE';\r\nEND $function$\n",
+          "empreinte_brute": "a5ead81874dbd08907708916ca27a687"
+        },
+        {
+          "oid": 36258,
+          "proname": "tetiarana_person_visible",
+          "proprietaire": "postgres",
+          "prosecdef": false,
+          "proconfig": [
+            "search_path=public, pg_temp"
+          ],
+          "proacl": "{postgres=X/postgres,service_role=X/postgres}",
+          "executable_runtime": true,
+          "definition": "CREATE OR REPLACE FUNCTION public.tetiarana_person_visible(target uuid, relations boolean DEFAULT false)\n RETURNS boolean\n LANGUAGE sql\n STABLE\n SET search_path TO 'public', 'pg_temp'\nAS $function$\r\n SELECT target IS NOT NULL AND (\r\n current_setting('app.tetiarana_admin',true)='true'\r\n OR target::text=current_setting('app.tetiarana_personne',true)\r\n OR (coalesce((SELECT c.identite_visible FROM tetiarana_confidentialite c WHERE c.personne_id=target),true)\r\n AND (NOT relations OR coalesce((SELECT c.relations_visibles FROM tetiarana_confidentialite c WHERE c.personne_id=target),true)))\r\n )\r\n$function$\n",
+          "empreinte_brute": "cb8029cc14102ec89b9e19d57d5e8448"
+        },
+        {
+          "oid": 34577,
+          "proname": "tetiarana_proteger_hierarchie",
+          "proprietaire": "postgres",
+          "prosecdef": false,
+          "proconfig": [
+            "search_path=public, pg_temp"
+          ],
+          "proacl": "{postgres=X/postgres,service_role=X/postgres}",
+          "executable_runtime": true,
+          "definition": "CREATE OR REPLACE FUNCTION public.tetiarana_proteger_hierarchie()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'public', 'pg_temp'\nAS $function$\r\nDECLARE kind text; parent_kind text; child_kind text;\r\nBEGIN\r\n SELECT t.code INTO kind FROM type_element t WHERE t.id=NEW.id_type_element;\r\n IF kind IN ('RAZAMBE','TARANAKA','SAMPANA') THEN\r\n  IF NEW.rattachement_sup=NEW.id THEN RAISE EXCEPTION 'TETIARANA_HIERARCHIE: cycle'; END IF;\r\n  SELECT t.code INTO parent_kind FROM element e JOIN type_element t ON t.id=e.id_type_element WHERE e.id=NEW.rattachement_sup;\r\n  IF (kind='RAZAMBE' AND NEW.rattachement_sup IS NOT NULL)\r\n   OR (kind='TARANAKA' AND parent_kind IS DISTINCT FROM 'RAZAMBE')\r\n   OR (kind='SAMPANA' AND parent_kind IS DISTINCT FROM 'TARANAKA') THEN\r\n   RAISE EXCEPTION 'TETIARANA_HIERARCHIE: classement incompatible';\r\n  END IF;\r\n  FOR child_kind IN SELECT t.code FROM element e JOIN type_element t ON t.id=e.id_type_element WHERE e.rattachement_sup=NEW.id LOOP\r\n   IF NOT ((kind='RAZAMBE' AND child_kind='TARANAKA') OR (kind='TARANAKA' AND child_kind='SAMPANA')) THEN\r\n    RAISE EXCEPTION 'TETIARANA_HIERARCHIE: classement enfant incompatible';\r\n   END IF;\r\n  END LOOP;\r\n ELSIF EXISTS(SELECT 1 FROM tetiarana_association a WHERE a.element_id=NEW.id) OR EXISTS(SELECT 1 FROM element ch JOIN type_element ct ON ct.id=ch.id_type_element WHERE ch.rattachement_sup=NEW.id AND ct.code IN ('RAZAMBE','TARANAKA','SAMPANA')) THEN\r\n  RAISE EXCEPTION 'TETIARANA_HIERARCHIE: association hors classement';\r\n END IF;\r\n RETURN NEW;\r\nEND $function$\n",
+          "empreinte_brute": "e0c7c4e375888b4645f635c25e174c63"
+        }
+      ],
+      [
+        {
+          "tgname": "tetiarana_hierarchie_protegee",
+          "relname": "element",
+          "definition": "CREATE TRIGGER tetiarana_hierarchie_protegee BEFORE UPDATE OF rattachement_sup, id_type_element ON public.element FOR EACH ROW EXECUTE FUNCTION tetiarana_proteger_hierarchie()"
+        },
+        {
+          "tgname": "tetiarana_evenement_immuable",
+          "relname": "tetiarana_correction_evenement",
+          "definition": "CREATE TRIGGER tetiarana_evenement_immuable BEFORE DELETE OR UPDATE ON public.tetiarana_correction_evenement FOR EACH ROW EXECUTE FUNCTION tetiarana_document_immuable()"
+        },
+        {
+          "tgname": "tetiarana_piece_immuable",
+          "relname": "tetiarana_correction_piece",
+          "definition": "CREATE TRIGGER tetiarana_piece_immuable BEFORE DELETE OR UPDATE ON public.tetiarana_correction_piece FOR EACH ROW EXECUTE FUNCTION tetiarana_document_immuable()"
+        },
+        {
+          "tgname": "tetiarana_confidentialite_immuable",
+          "relname": "tetiarana_confidentialite_historique",
+          "definition": "CREATE TRIGGER tetiarana_confidentialite_immuable BEFORE DELETE OR UPDATE ON public.tetiarana_confidentialite_historique FOR EACH ROW EXECUTE FUNCTION tetiarana_document_immuable()"
+        }
+      ],
+      [
+        {
+          "conname": "tetiarana_intention_initialisation_acteur_id_fkey",
+          "pg_get_constraintdef": "FOREIGN KEY (acteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_check",
+          "pg_get_constraintdef": "CHECK (((resultat_id IS NULL) OR (resultat_id = operation_id)))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_check1",
+          "pg_get_constraintdef": "CHECK ((((etat)::text = 'TERMINEE'::text) = (resultat_id IS NOT NULL)))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_check2",
+          "pg_get_constraintdef": "CHECK ((((etat)::text <> 'TERMINEE'::text) OR (cloturee_at IS NULL)))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_check3",
+          "pg_get_constraintdef": "CHECK (((jsonb_typeof(commande) = 'object'::text) AND (commande ?& ARRAY['empreinte'::text, 'absences_confirmees'::text, 'sauvegarde_reference'::text]) AND ((commande - ARRAY['empreinte'::text, 'absences_confirmees'::text, 'sauvegarde_reference'::text]) = '{}'::jsonb) AND (jsonb_typeof((commande -> 'empreinte'::text)) = 'string'::text) AND ((commande ->> 'empreinte'::text) = (empreinte_simulation)::text) AND (jsonb_typeof((commande -> 'absences_confirmees'::text)) = 'array'::text) AND (jsonb_array_length((commande -> 'absences_confirmees'::text)) <= 50) AND (jsonb_typeof((commande -> 'sauvegarde_reference'::text)) = 'string'::text) AND ((length(btrim((commande ->> 'sauvegarde_reference'::text))) >= 1) AND (length(btrim((commande ->> 'sauvegarde_reference'::text))) <= 255))))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_code_echec_check",
+          "pg_get_constraintdef": "CHECK (((code_echec IS NULL) OR ((code_echec)::text ~ '^TETIARANA_[A-Z_]+$'::text)))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_empreinte_check",
+          "pg_get_constraintdef": "CHECK ((empreinte ~ '^[a-f0-9]{64}$'::text))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_empreinte_simulation_check",
+          "pg_get_constraintdef": "CHECK ((empreinte_simulation ~ '^[a-f0-9]{64}$'::text))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_etat_check",
+          "pg_get_constraintdef": "CHECK (((etat)::text = ANY ((ARRAY['EN_ATTENTE'::character varying, 'EN_COURS'::character varying, 'TERMINEE'::character varying, 'ECHOUEE'::character varying, 'INTERROMPUE'::character varying, 'NON_CONFIRME'::character varying])::text[])))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_generation_check",
+          "pg_get_constraintdef": "CHECK ((generation >= 0))"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_pkey",
+          "pg_get_constraintdef": "PRIMARY KEY (operation_id)"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_resultat_id_fkey",
+          "pg_get_constraintdef": "FOREIGN KEY (resultat_id) REFERENCES tetiarana_operation(id) ON DELETE RESTRICT"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_resultat_id_key",
+          "pg_get_constraintdef": "UNIQUE (resultat_id)"
+        },
+        {
+          "conname": "tetiarana_intention_initialisation_version_commande_check",
+          "pg_get_constraintdef": "CHECK ((version_commande = ANY (ARRAY[1, 2])))"
+        }
+      ],
+      [
+        {
+          "preferences": "0"
+        }
+      ],
+      [
+        {
+          "corrections": "0"
+        }
+      ],
+      [
+        {
+          "pieces": "0"
+        }
+      ],
+      [
+        {
+          "signature": "tetiarana_document_immuable()",
+          "empreinte_lf": "750a18ca78996186c8cb10dd14bb7093",
+          "empreinte_brute": "9d4d61c4465edcdaac3a8576d7aa74e0",
+          "corps_attendu": true
+        },
+        {
+          "signature": "tetiarana_person_visible(uuid,boolean)",
+          "empreinte_lf": "2d7292963b64ae406ce727ef3fd7ee04",
+          "empreinte_brute": "057fbe451e067bfd0c74b04598f1fdb8",
+          "corps_attendu": true
+        },
+        {
+          "signature": "tetiarana_proteger_hierarchie()",
+          "empreinte_lf": "ee65582562db5d8cfd8c7776c972916d",
+          "empreinte_brute": "56831d441c97c6dede42fcf45656f61e",
+          "corps_attendu": true
+        }
+      ],
+      [
+        {
+          "current_database": "postgres",
+          "current_user": "postgres",
+          "session_user": "postgres"
+        }
+      ],
+      [
+        {
+          "relname": "tetiarana_confidentialite",
+          "attname": "personne_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_confidentialite",
+          "attname": "identite_visible",
+          "type_exact": "boolean",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "true"
+        },
+        {
+          "relname": "tetiarana_confidentialite",
+          "attname": "relations_visibles",
+          "type_exact": "boolean",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "true"
+        },
+        {
+          "relname": "tetiarana_confidentialite",
+          "attname": "revision",
+          "type_exact": "integer",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "1"
+        },
+        {
+          "relname": "tetiarana_confidentialite",
+          "attname": "updated_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "now()"
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "attname": "id",
+          "type_exact": "bigint",
+          "attnotnull": true,
+          "attidentity": "a",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "attname": "personne_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "attname": "acteur_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "attname": "avant",
+          "type_exact": "jsonb",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "attname": "apres",
+          "type_exact": "jsonb",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "attname": "created_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "now()"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "demandeur_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "personne_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "nature",
+          "type_exact": "character varying(24)",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "proposition",
+          "type_exact": "jsonb",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "avant",
+          "type_exact": "jsonb",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "motif",
+          "type_exact": "text",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "statut",
+          "type_exact": "character varying(24)",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "'EN_ATTENTE'::character varying"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "revision",
+          "type_exact": "integer",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "1"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "created_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "now()"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "attname": "updated_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "now()"
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "attname": "id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "attname": "acteur_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "attname": "empreinte",
+          "type_exact": "character(64)",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "attname": "resultat",
+          "type_exact": "jsonb",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "attname": "created_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "now()"
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "id",
+          "type_exact": "bigint",
+          "attnotnull": true,
+          "attidentity": "a",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "correction_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "acteur_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "action",
+          "type_exact": "character varying(32)",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "avant",
+          "type_exact": "jsonb",
+          "attnotnull": false,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "apres",
+          "type_exact": "jsonb",
+          "attnotnull": false,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "motif",
+          "type_exact": "text",
+          "attnotnull": false,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "created_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "now()"
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "attname": "lu_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": false,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "correction_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "auteur_id",
+          "type_exact": "uuid",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "nom",
+          "type_exact": "character varying(180)",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "mime",
+          "type_exact": "character varying(40)",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "taille",
+          "type_exact": "integer",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "contenu",
+          "type_exact": "bytea",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": null
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "attname": "created_at",
+          "type_exact": "timestamp with time zone",
+          "attnotnull": true,
+          "attidentity": "",
+          "valeur_defaut": "now()"
+        }
+      ],
+      [
+        {
+          "relname": "tetiarana_confidentialite",
+          "conname": "tetiarana_confidentialite_personne_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (personne_id) REFERENCES personne(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_confidentialite",
+          "conname": "tetiarana_confidentialite_pkey",
+          "convalidated": true,
+          "definition": "PRIMARY KEY (personne_id)"
+        },
+        {
+          "relname": "tetiarana_confidentialite",
+          "conname": "tetiarana_confidentialite_revision_check",
+          "convalidated": true,
+          "definition": "CHECK ((revision > 0))"
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "conname": "tetiarana_confidentialite_historique_acteur_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (acteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "conname": "tetiarana_confidentialite_historique_personne_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (personne_id) REFERENCES personne(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "conname": "tetiarana_confidentialite_historique_pkey",
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_demandeur_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (demandeur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_motif_check",
+          "convalidated": true,
+          "definition": "CHECK (((length(motif) >= 1) AND (length(motif) <= 4000)))"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_nature_check",
+          "convalidated": true,
+          "definition": "CHECK (((nature)::text = ANY ((ARRAY['IDENTITE'::character varying, 'AJOUT_FILIATION'::character varying, 'RETRAIT_FILIATION'::character varying, 'INFORMATION'::character varying])::text[])))"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_personne_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (personne_id) REFERENCES personne(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_pkey",
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_proposition_check",
+          "convalidated": true,
+          "definition": "CHECK ((jsonb_typeof(proposition) = 'object'::text))"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_revision_check",
+          "convalidated": true,
+          "definition": "CHECK ((revision > 0))"
+        },
+        {
+          "relname": "tetiarana_correction",
+          "conname": "tetiarana_correction_statut_check",
+          "convalidated": true,
+          "definition": "CHECK (((statut)::text = ANY ((ARRAY['EN_ATTENTE'::character varying, 'COMPLEMENT_DEMANDE'::character varying, 'ACCEPTEE'::character varying, 'REFUSEE'::character varying])::text[])))"
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "conname": "tetiarana_correction_commande_acteur_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (acteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "conname": "tetiarana_correction_commande_pkey",
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "conname": "tetiarana_correction_evenement_acteur_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (acteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "conname": "tetiarana_correction_evenement_correction_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (correction_id) REFERENCES tetiarana_correction(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "conname": "tetiarana_correction_evenement_pkey",
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "conname": "tetiarana_correction_piece_auteur_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (auteur_id) REFERENCES compte_membre(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "conname": "tetiarana_correction_piece_check",
+          "convalidated": true,
+          "definition": "CHECK ((octet_length(contenu) = taille))"
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "conname": "tetiarana_correction_piece_correction_id_fkey",
+          "convalidated": true,
+          "definition": "FOREIGN KEY (correction_id) REFERENCES tetiarana_correction(id) ON DELETE RESTRICT"
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "conname": "tetiarana_correction_piece_mime_check",
+          "convalidated": true,
+          "definition": "CHECK (((mime)::text = ANY ((ARRAY['image/jpeg'::character varying, 'image/png'::character varying, 'application/pdf'::character varying])::text[])))"
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "conname": "tetiarana_correction_piece_pkey",
+          "convalidated": true,
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "conname": "tetiarana_correction_piece_taille_check",
+          "convalidated": true,
+          "definition": "CHECK (((taille >= 1) AND (taille <= 10485760)))"
+        }
+      ],
+      [
+        {
+          "relname": "tetiarana_confidentialite",
+          "definition": "CREATE UNIQUE INDEX tetiarana_confidentialite_pkey ON public.tetiarana_confidentialite USING btree (personne_id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "definition": "CREATE UNIQUE INDEX tetiarana_confidentialite_historique_pkey ON public.tetiarana_confidentialite_historique USING btree (id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique",
+          "definition": "CREATE INDEX tetiarana_confidentialite_historique_personne ON public.tetiarana_confidentialite_historique USING btree (personne_id, id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction",
+          "definition": "CREATE UNIQUE INDEX tetiarana_correction_pkey ON public.tetiarana_correction USING btree (id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction",
+          "definition": "CREATE INDEX tetiarana_correction_traitement ON public.tetiarana_correction USING btree (statut, created_at DESC, id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction",
+          "definition": "CREATE INDEX tetiarana_correction_demandeur ON public.tetiarana_correction USING btree (demandeur_id, created_at DESC, id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction_commande",
+          "definition": "CREATE UNIQUE INDEX tetiarana_correction_commande_pkey ON public.tetiarana_correction_commande USING btree (id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "definition": "CREATE UNIQUE INDEX tetiarana_correction_evenement_pkey ON public.tetiarana_correction_evenement USING btree (id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction_evenement",
+          "definition": "CREATE INDEX tetiarana_correction_evenement_dossier ON public.tetiarana_correction_evenement USING btree (correction_id, id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "definition": "CREATE UNIQUE INDEX tetiarana_correction_piece_pkey ON public.tetiarana_correction_piece USING btree (id)",
+          "indisvalid": true,
+          "indisready": true
+        },
+        {
+          "relname": "tetiarana_correction_piece",
+          "definition": "CREATE INDEX tetiarana_correction_piece_dossier ON public.tetiarana_correction_piece USING btree (correction_id, created_at, id)",
+          "indisvalid": true,
+          "indisready": true
+        }
+      ],
+      [
+        {
+          "aucune_politique_browser": true
+        }
+      ],
+      [
+        {
+          "six_tables_presentes": true,
+          "proprietaire_rls": true,
+          "aucun_droit_browser": true,
+          "lecture_insertion_runtime": true
+        }
+      ],
+      [
+        {
+          "vingt_cinq_contraintes": true,
+          "six_pk": true,
+          "dix_fk": true,
+          "neuf_check": true,
+          "toutes_validees": true
+        }
+      ],
+      [
+        {
+          "onze_index": true,
+          "tous_valides": true
+        }
+      ],
+      [
+        {
+          "relname": "tetiarana_confidentialite_historique_id_seq",
+          "anon_interdit": false,
+          "authenticated_interdit": false
+        },
+        {
+          "relname": "tetiarana_correction_evenement_id_seq",
+          "anon_interdit": false,
+          "authenticated_interdit": false
+        }
+      ],
+      [
+        {
+          "relations_identiques_gen009a": true
+        }
+      ],
+      [
+        {
+          "associations_identiques_gen009a": true
+        }
+      ],
+      [
+        {
+          "relname": "tetiarana_confidentialite_historique_personne",
+          "indisvalid": true,
+          "indisready": true,
+          "definition": "CREATE INDEX tetiarana_confidentialite_historique_personne ON public.tetiarana_confidentialite_historique USING btree (personne_id, id)"
+        },
+        {
+          "relname": "tetiarana_confidentialite_historique_pkey",
+          "indisvalid": true,
+          "indisready": true,
+          "definition": "CREATE UNIQUE INDEX tetiarana_confidentialite_historique_pkey ON public.tetiarana_confidentialite_historique USING btree (id)"
+        },
+        {
+          "relname": "tetiarana_correction_evenement_dossier",
+          "indisvalid": true,
+          "indisready": true,
+          "definition": "CREATE INDEX tetiarana_correction_evenement_dossier ON public.tetiarana_correction_evenement USING btree (correction_id, id)"
+        },
+        {
+          "relname": "tetiarana_correction_piece_dossier",
+          "indisvalid": true,
+          "indisready": true,
+          "definition": "CREATE INDEX tetiarana_correction_piece_dossier ON public.tetiarana_correction_piece USING btree (correction_id, created_at, id)"
+        }
+      ],
+      [
+        {
+          "tgname": "tetiarana_evenement_immuable",
+          "protection_update_delete": true,
+          "actif": true
+        },
+        {
+          "tgname": "tetiarana_confidentialite_immuable",
+          "protection_update_delete": true,
+          "actif": true
+        }
+      ],
+      [
+        {
+          "lu_at_conservee": true
+        }
+      ]
+    ]
+  },
+  "diagnostic": {
+    "executed": true,
+    "relations": 64,
+    "empreinte": "d2c5b2a5bee401d6e8c9bb3f1b5a79d28e68b6e610f335ea46e818537390b46b",
+    "groupes": {
+      "AUTO:HISTORIQUE_CLASSEMENT_A_EXAMINER:SANS_APPUI_MANUEL": 8,
+      "MANUELLE:SAISIE_MANUELLE:SANS_APPUI_MANUEL": 40,
+      "AUTO:RELATION_DERIVEE_A_EXAMINER:APPUI_MANUEL": 14,
+      "AUTO:RELATION_DERIVEE_A_EXAMINER:SANS_APPUI_MANUEL": 2
+    },
+    "correctionsAcceptees": 0
+  },
+  "restAnonymous": [
+    {
+      "table": "tetiarana_confidentialite",
+      "status": 401,
+      "code": "42501",
+      "noRows": true
+    },
+    {
+      "table": "tetiarana_confidentialite_historique",
+      "status": 401,
+      "code": "42501",
+      "noRows": true
+    },
+    {
+      "table": "tetiarana_correction",
+      "status": 401,
+      "code": "42501",
+      "noRows": true
+    },
+    {
+      "table": "tetiarana_correction_evenement",
+      "status": 401,
+      "code": "42501",
+      "noRows": true
+    },
+    {
+      "table": "tetiarana_correction_commande",
+      "status": 401,
+      "code": "42501",
+      "noRows": true
+    },
+    {
+      "table": "tetiarana_correction_piece",
+      "status": 401,
+      "code": "42501",
+      "noRows": true
+    }
+  ],
+  "after": {
+    "empreinte_relations": "a502df7903dd471aa0ffe181ee3168cd",
+    "empreinte_associations": "98df4583abbf78b8ca4a062cfa360208"
+  },
+  "postmigrationPass": true,
+  "gen009b": "PRECONDITIONS_REUSSIES",
+  "fin": "2026-12-16T08:53:19.429Z"
+}

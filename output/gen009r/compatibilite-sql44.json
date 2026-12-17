@@ -1,0 +1,29 @@
+{
+  "methode": "Comparaison statique locale, aucune exécution PostgreSQL",
+  "checks": [
+    {
+      "controle": "constraints",
+      "definitions_gen009a": 22,
+      "divergences_non_gardees": []
+    },
+    {
+      "controle": "indexes",
+      "definitions_gen009a": 7,
+      "divergences_non_gardees": []
+    },
+    {
+      "controle": "triggers",
+      "definitions_gen009a": 3,
+      "divergences_non_gardees": []
+    },
+    {
+      "controle": "sql43_sha256_identique_gen009a",
+      "valide": true
+    },
+    {
+      "controle": "gardes_empreintes_historiques_avant_apres",
+      "valide": true,
+      "origine": "GEN009A POST SQL43"
+    }
+  ]
+}

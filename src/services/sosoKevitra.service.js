@@ -10,9 +10,10 @@ import {
   getSosoKevitraPhotos,
 } from "./sosoKevitraPhoto.service.js";
 import { createSignedStorageUrls } from "./storage.service.js";
-import { listContributions } from "./sosoKevitraContribution.service.js";
+import { listContributions, readableContributionCondition } from "./sosoKevitraContribution.service.js";
 
 const DRAFT_FIELDS = [
+  "categorie_code",
   "titre",
   "description",
   "raison",
@@ -331,6 +332,7 @@ async function getSosoDetails(row, lang, auth = null) {
     utilisateur_soutient: soutienSummary.rows[0].utilisateur_soutient,
     soutiens: soutiens.rows,
     contributions,
+    nombre_contributions: contributions.length,
     ...(canReadHistory ? { prolongations: prolongations.rows.map((item) => ({ id: item.id, ancienne_date_fin_consultation: item.ancienne_date_fin, nouvelle_date_fin_consultation: item.nouvelle_date_fin, raison: item.raison, date_prolongation: item.date_prolongation, personne_action: { id: item.personne_action_id, nom: item.personne_action_nom, prenom: item.personne_action_prenom, nom_usage: item.personne_action_nom_usage } })) } : {}),
     tetikasa_associe: tetikasaAssocie.rows[0] ?? null,
     decision_finale: decisionFinale.rows[0]
@@ -435,6 +437,9 @@ function assertSubmissionFields(row, actions) {
   const invalidFields = required
     .filter(([field]) => typeof row[field] !== "string" || !row[field].trim())
     .map(([field, message]) => ({ field, message }));
+  if (!row.categorie_code) {
+    invalidFields.push({ field: "categorie_code", message: "La catégorie est obligatoire pour soumettre la proposition" });
+  }
   if (!actions.length) {
     invalidFields.push({ field: "actions", message: "Au moins une action est obligatoire pour soumettre la proposition" });
   }
@@ -512,10 +517,10 @@ export async function createBrouillonSosoKevitra(body, auth, lang = "fr") {
       `INSERT INTO soso_kevitra (
         id_auteur, titre, description, raison, objectif, beneficiaires,
         lieu, lieu_non_defini, details_realisation, ressources_necessaires,
-        budget_non_defini, devise, periode_souhaitee, id_statut_soso_kevitra
+        budget_non_defini, devise, periode_souhaitee, id_statut_soso_kevitra, categorie_code
       )
       VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14
+        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15
       )
       RETURNING id`,
       [
@@ -533,6 +538,7 @@ export async function createBrouillonSosoKevitra(body, auth, lang = "fr") {
         draft.devise,
         draft.periode_souhaitee,
         idStatut,
+        draft.categorie_code,
       ],
     );
     const id = result.rows[0].id;
@@ -558,6 +564,15 @@ export async function getSosoKevitraById(id, auth, lang = "fr") {
   return getSosoDetails(row, normalizeLanguage(lang), auth);
 }
 
+const lastSubmissionJoin = `LEFT JOIN LATERAL (
+      SELECT verification.date_action AS date_soumission
+      FROM soso_kevitra_verification verification
+      WHERE verification.id_soso_kevitra = s.id
+        AND verification.action IN ('SOUMIS', 'RESOUMIS')
+      ORDER BY verification.date_action DESC, verification.id DESC
+      LIMIT 1
+    ) soumission ON true`;
+
 export async function getMesBrouillonsSosoKevitra(auth, lang = "fr") {
   const idAuteur = auth?.personne?.id;
   if (!idAuteur) throw businessError("Authentification requise", "AUTH_REQUIRED");
@@ -571,7 +586,8 @@ export async function getMesBrouillonsSosoKevitra(auth, lang = "fr") {
       statut.id AS id_statut_soso_kevitra,
       statut.code AS statut_code,
       statut.ordre AS statut_ordre,
-      traduction.libelle AS statut_libelle
+      traduction.libelle AS statut_libelle,
+      s.categorie_code, soumission.date_soumission
     FROM soso_kevitra s
     JOIN statut_soso_kevitra statut
       ON statut.id = s.id_statut_soso_kevitra
@@ -579,6 +595,7 @@ export async function getMesBrouillonsSosoKevitra(auth, lang = "fr") {
     LEFT JOIN statut_soso_kevitra_traduction traduction
       ON traduction.id_statut_soso_kevitra = statut.id
       AND traduction.id_langue = l.id
+    ${lastSubmissionJoin}
     WHERE s.id_auteur = $1
       AND statut.code = 'BROUILLON'
     ORDER BY s.date_modification DESC, s.date_creation DESC`,
@@ -587,6 +604,8 @@ export async function getMesBrouillonsSosoKevitra(auth, lang = "fr") {
   return result.rows.map((row) => ({
     id: row.id,
     titre: row.titre,
+    categorie_code: row.categorie_code ?? null,
+    date_soumission: row.date_soumission ?? null,
     date_creation: row.date_creation,
     date_modification: row.date_modification,
     statut: mapStatut({
@@ -608,13 +627,15 @@ export async function getMesPropositionsSosoKevitra(auth, lang = "fr") {
       s.date_publication, s.date_fin_consultation,
       statut.id AS id_statut_soso_kevitra,
       statut.code AS statut_code, statut.ordre AS statut_ordre,
-      traduction.libelle AS statut_libelle
+      traduction.libelle AS statut_libelle,
+      s.categorie_code, soumission.date_soumission
     FROM soso_kevitra s
     JOIN statut_soso_kevitra statut ON statut.id = s.id_statut_soso_kevitra
     LEFT JOIN langue l ON lower(l.code) = $2
     LEFT JOIN statut_soso_kevitra_traduction traduction
       ON traduction.id_statut_soso_kevitra = statut.id
       AND traduction.id_langue = l.id
+    ${lastSubmissionJoin}
     WHERE s.id_auteur = $1
     ORDER BY s.date_modification DESC, s.date_creation DESC`,
     [idAuteur, language],
@@ -622,6 +643,8 @@ export async function getMesPropositionsSosoKevitra(auth, lang = "fr") {
   return result.rows.map((row) => ({
     id: row.id,
     titre: row.titre,
+    categorie_code: row.categorie_code ?? null,
+    date_soumission: row.date_soumission ?? null,
     date_creation: row.date_creation,
     date_modification: row.date_modification,
     date_publication: row.date_publication,
@@ -640,7 +663,7 @@ export async function getSosoKevitraPublics(auth, lang = "fr") {
   if (!idLecteur) throw businessError("Authentification requise", "AUTH_REQUIRED");
   const language = normalizeLanguage(lang);
   const result = await database.query(
-    `SELECT s.id, s.titre, s.description, s.objectif, s.beneficiaires,
+    `SELECT s.id, s.titre, s.description, s.objectif, s.beneficiaires, s.categorie_code,
       s.lieu, s.lieu_non_defini, s.periode_souhaitee,
       s.date_publication, s.date_fin_consultation, s.date_modification,
       statut.id AS id_statut_soso_kevitra, statut.code AS statut_code,
@@ -650,6 +673,11 @@ export async function getSosoKevitraPublics(auth, lang = "fr") {
       photo.id AS photo_id, photo.chemin_photo AS photo_chemin_photo,
       photo.ordre AS photo_ordre, photo.date_creation AS photo_date_creation,
       COALESCE(soutiens.nombre_soutiens, 0)::integer AS nombre_soutiens,
+      (
+        SELECT COUNT(*)::integer
+        FROM soso_kevitra_contribution c
+        WHERE c.id_soso_kevitra = s.id AND ${readableContributionCondition("$1", "$3")}
+      ) AS nombre_contributions,
       EXISTS(
         SELECT 1 FROM soso_kevitra_soutien soutien_utilisateur
         WHERE soutien_utilisateur.id_soso_kevitra = s.id
@@ -686,7 +714,7 @@ export async function getSosoKevitraPublics(auth, lang = "fr") {
         AND now() < s.date_fin_consultation THEN 0 ELSE 1 END ASC,
       COALESCE(s.date_publication, s.date_modification) DESC,
       s.id ASC`,
-    [idLecteur, language],
+    [idLecteur, language, isBusinessManager(auth?.compte?.role)],
   );
 
   const urls = await createSignedStorageUrls(
@@ -725,6 +753,8 @@ export async function getSosoKevitraPublics(auth, lang = "fr") {
       date_creation: row.photo_date_creation,
       url_photo: urls.get(row.photo_chemin_photo),
     } : null,
+    categorie_code: row.categorie_code,
+    nombre_contributions: row.nombre_contributions,
     nombre_soutiens: row.nombre_soutiens,
     utilisateur_soutient: row.utilisateur_soutient,
   }));
@@ -757,8 +787,9 @@ export async function updateBrouillonSosoKevitra(id, body, auth, lang = "fr") {
         budget_non_defini = $10,
         devise = $11,
         periode_souhaitee = $12,
+        categorie_code = $13,
         date_modification = now()
-      WHERE id = $13`,
+      WHERE id = $14`,
       [
         merged.titre,
         merged.description,
@@ -772,6 +803,7 @@ export async function updateBrouillonSosoKevitra(id, body, auth, lang = "fr") {
         merged.budget_non_defini,
         merged.devise,
         merged.periode_souhaitee,
+        merged.categorie_code,
         id,
       ],
     );
@@ -942,14 +974,7 @@ export async function getSosoKevitraAVerifier(auth, lang = "fr") {
     LEFT JOIN langue l ON lower(l.code) = $1
     LEFT JOIN statut_soso_kevitra_traduction traduction
       ON traduction.id_statut_soso_kevitra = statut.id AND traduction.id_langue = l.id
-    LEFT JOIN LATERAL (
-      SELECT verification.date_action AS date_soumission
-      FROM soso_kevitra_verification verification
-      WHERE verification.id_soso_kevitra = s.id
-        AND verification.action IN ('SOUMIS', 'RESOUMIS')
-      ORDER BY verification.date_action DESC, verification.id DESC
-      LIMIT 1
-    ) soumission ON true
+    ${lastSubmissionJoin}
     WHERE statut.code = 'EN_ATTENTE_VERIFICATION'
     ORDER BY soumission.date_soumission ASC NULLS LAST, s.date_creation ASC`,
     [language],

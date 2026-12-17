@@ -1,0 +1,79 @@
+{
+  "debut": "2026-12-16T09:07:44.136Z",
+  "tag": "GEN009B-INS-4139f4bc",
+  "checks": [
+    {
+      "name": "INSCRIPTION_PUBLIQUE_ET_VALIDATION_REELLES",
+      "pass": true
+    },
+    {
+      "name": "INSCRIPTION_CLASSEMENT_INTEGRE_SANS_FILIATION",
+      "pass": true
+    },
+    {
+      "name": "HOMONYME_BLOQUE_SANS_CONFIRMATION",
+      "pass": true
+    },
+    {
+      "name": "RAPPROCHEMENT_ADMINISTRATIF_MINIMAL",
+      "pass": true
+    },
+    {
+      "name": "RAPPROCHEMENT_EXPLICITE_SANS_DOUBLON",
+      "pass": true
+    },
+    {
+      "name": "AUCUNE_VERIFICATION_PUBLIQUE_D_EXISTENCE",
+      "pass": true
+    },
+    {
+      "name": "PERSONNES_INTEGRATION_REELLE_SANS_FILIATION",
+      "pass": true
+    }
+  ],
+  "requests": [
+    {
+      "id": "97499f97-c4fc-4a67-8b2f-09ea34634c99",
+      "reference": "PIT-2026-NFCKMCLG",
+      "label": "creation"
+    },
+    {
+      "id": "53ffb9d2-3a5e-47f1-812a-3e5b40004717",
+      "reference": "PIT-2026-UPHBBKJ6",
+      "label": "homonyme"
+    }
+  ],
+  "people": [
+    "44a63087-0441-4233-92fc-cb96e353c120",
+    "6279b5e0-a36e-4172-a2b6-045da448d04f",
+    "a4ee2d72-bfa0-4004-ada7-3db2cca8ceaa",
+    "890ca76a-0670-4c64-b684-34d549449923",
+    "f253f795-daaf-4c09-b94b-37a54712a5cc",
+    "cb34eff2-1896-47c7-a7ce-3dd8e67512a8",
+    "3500fec0-10f8-4258-a0d1-64b6822111b0"
+  ],
+  "photos": [
+    "demandes-inscription/c45e5c51-f76e-43d9-a11e-07a080a8e9bb.webp",
+    "demandes-inscription/45e7b704-6cd7-401b-ab58-68024e9adf2f.webp"
+  ],
+  "account": {
+    "authId": "49deb29a-8c9f-4d07-9b1e-1808b86bbba6",
+    "id": "319fa0a3-1394-476c-a965-59f0a82f36f4",
+    "personId": "44a63087-0441-4233-92fc-cb96e353c120",
+    "suspended": true,
+    "authBanned": true
+  },
+  "integrated": {
+    "id_personne": "3500fec0-10f8-4258-a0d1-64b6822111b0",
+    "personne": {
+      "id": "3500fec0-10f8-4258-a0d1-64b6822111b0",
+      "nom": "GEN009B-INS-4139f4bc PERSONNES",
+      "prenom": "Fictif"
+    },
+    "element_id": "750aa805-a0a9-469f-a003-ddc4464d5d4a",
+    "personne_id": "3500fec0-10f8-4258-a0d1-64b6822111b0",
+    "filiation_differee": false
+  },
+  "completed": true,
+  "fin": "2026-12-16T09:08:41.175Z"
+}

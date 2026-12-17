@@ -28,7 +28,7 @@ function handleTetikasaError(error, res) {
     return res.status(409).json({ success: false, code: error.code, message: error.message, fields: error.fields });
   }
   if (["TETIKASA_STATE_INVALID", "TETIKASA_REVISION_CONFLICT"].includes(error.code)) {
-    return res.status(409).json({ success: false, message: error.message });
+    return res.status(409).json({ success: false, code: error.code, message: error.message });
   }
   if (["TETIKASA_INVALID", "TETIKASA_PERSON_NOT_FOUND"].includes(error.code)) {
     return res.status(400).json({ success: false, message: error.message });

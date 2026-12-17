@@ -1,4 +1,5 @@
 import express from "express";
+import {privateGenealogyResponse} from '../services/tetiaranaPrivacy.js';
 import {
   addPhotoPersonne,
   editPhotoPersonne,
@@ -15,6 +16,7 @@ const passthrough = (_req, _res, next) => next();
 
 export function createPhotosPersonneRouter({ photoUploadMiddleware = passthrough } = {}) {
   const router = express.Router();
+  router.use(requireAuth,privateGenealogyResponse);
 
   router.get("/personne/:id_personne", optionalAuth, getPhotoPersonneByPersonne);
   // Authentication runs before the Node multipart parser. In the Worker the

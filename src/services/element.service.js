@@ -213,7 +213,10 @@ export async function getElementsByParentAndType(idParent, idTypeElement) {
   return result.rows.map(rowToElement);
 }
 
-export async function createElement(element) {
+export async function createElement(element, { inTransaction = false } = {}) {
+  if (!inTransaction) return database.transaction(() => createElement(element, { inTransaction: true }));
+  // Serialize validation + insertion for all callers, including the legacy API.
+  await database.query("LOCK TABLE element IN SHARE ROW EXCLUSIVE MODE");
   await validateElement(element);
 
   const result = await database.query(

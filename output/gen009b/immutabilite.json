@@ -1,0 +1,30 @@
+{
+  "debut": "2026-12-16T09:06:04.689Z",
+  "checks": [
+    {
+      "table": "tetiarana_correction_evenement",
+      "essai": "colonne_identite",
+      "code": "428C9",
+      "pass": true
+    },
+    {
+      "table": "tetiarana_correction_evenement",
+      "essai": "colonne_metier",
+      "code": "P0001",
+      "pass": true
+    },
+    {
+      "table": "tetiarana_confidentialite_historique",
+      "essai": "colonne_identite",
+      "code": "428C9",
+      "pass": true
+    },
+    {
+      "table": "tetiarana_confidentialite_historique",
+      "essai": "colonne_metier",
+      "code": "P0001",
+      "pass": true
+    }
+  ],
+  "fin": "2026-12-16T09:06:08.572Z"
+}

@@ -1,7 +1,10 @@
+import {resolveRegistrationChoice} from './registrationPrivacy.service.js';
+import { randomUUID } from "node:crypto";
+import { createFamilyInTransaction } from "./familyElementCreation.service.js";
+import { createTetiaranaRepository } from "./tetiarana.repository.js";
+import { digest } from "./tetiarana.policy.js";
 import { insertWithUniqueTracking } from "./inscriptionTracking.service.js";
 import database from "../config/db.js";
-import Element from "../models/Element.js";
-import { createElement } from "./element.service.js";
 import { createSupabaseAdminClient } from "../lib/supabaseAdmin.js";
 import DemandeInscription from "../models/DemandeInscription.js";
 import { normalizeTelephonePourAuth } from "../utils/telephoneAuth.js";
@@ -56,7 +59,7 @@ const DRAFT_ROOT_FIELDS = new Set([
   "origine_declaree",
 ]);
 const DRAFT_ORIGIN_FIELDS = new Set(["razambe", "taranaka", "sampana"]);
-const DRAFT_ORIGIN_LEVEL_FIELDS = new Set(["id", "nom_propose"]);
+const DRAFT_ORIGIN_LEVEL_FIELDS = new Set(["id", "nom_propose", "representant_demandeur"]);
 const DRAFT_PERSONNE_FIELDS = new Set([
   "nom",
   "prenom",
@@ -101,7 +104,9 @@ function normalizeOriginLevel(value, label) {
   if (id && nomPropose) {
     throw businessError(`L'origine ${label} est ambiguë`, "ORIGINE_DECLARATION_INVALID");
   }
-  return { id, nom_propose: nomPropose };
+  if (value.representant_demandeur !== undefined && typeof value.representant_demandeur !== 'boolean') throw businessError("Déclaration de représentant invalide", "ORIGINE_DECLARATION_INVALID");
+  if (value.representant_demandeur && (!nomPropose || id)) throw businessError("Le représentant doit concerner un élément proposé", "ORIGINE_DECLARATION_INVALID");
+  return { id, nom_propose: nomPropose, ...(value.representant_demandeur ? {representant_demandeur:true} : {}) };
 }
 
 function originLevelPresent(level) {
@@ -117,6 +122,7 @@ function normalizeDeclaredOrigin(value) {
     taranaka: normalizeOriginLevel(value.taranaka, "Taranaka"),
     sampana: normalizeOriginLevel(value.sampana, "Sampana"),
   };
+  if (Object.values(origine).filter(v=>v.representant_demandeur).length>1) throw businessError("Une seule déclaration de représentant est autorisée", "ORIGINE_DECLARATION_INVALID");
   if (originLevelPresent(origine.taranaka) && !originLevelPresent(origine.razambe)) {
     throw businessError("Un Taranaka déclaré doit avoir un Razambe", "ORIGINE_DECLARATION_INVALID");
   }
@@ -442,7 +448,9 @@ function normalizePayload(body = {}) {
 function normalizeAdminTreatmentBody(body = {}, allowRole = false) {
   assertPlainObject(body, "Les données de traitement sont invalides");
   const allowedFields = new Set(["commentaire_admin"]);
-  if (allowRole) allowedFields.add("role");
+  if (allowRole) { allowedFields.add("role"); allowedFields.add("representant_confirme"); for(const field of ["personne_existante_id","identite_confirmee","creation_distincte_confirmee"])allowedFields.add(field); }
+  if(allowRole){if(body.personne_existante_id!==undefined&&body.personne_existante_id!==null)normalizeUuid(body.personne_existante_id,"Personne rapprochée",true);for(const key of ["identite_confirmee","creation_distincte_confirmee"])if(body[key]!==undefined&&typeof body[key]!=="boolean")throw new Error("Confirmation invalide");}
+  if (body.representant_confirme !== undefined && typeof body.representant_confirme !== 'boolean') throw businessError("Confirmation de représentant invalide", "ORIGINE_DECLARATION_INVALID");
   assertAllowedFields(
     body,
     allowedFields,
@@ -465,6 +473,8 @@ function normalizeAdminTreatmentBody(body = {}, allowRole = false) {
 
   return {
     role,
+    ...(allowRole?{personne_existante_id:body.personne_existante_id??null,identite_confirmee:body.identite_confirmee,creation_distincte_confirmee:body.creation_distincte_confirmee}:{}),
+    ...(body.representant_confirme !== undefined ? {representant_confirme:body.representant_confirme} : {}),
     commentaire_admin: normalizeOptionalText(
       body.commentaire_admin,
       "Commentaire administrateur",
@@ -579,31 +589,28 @@ async function validateDeclaredOriginReferences(origine) {
   await assertDeclaredElement(origine.sampana, "SAMPANA", taranaka?.id ?? null);
 }
 
-async function resolveDeclaredElement(level, typeCode, parentId) {
+async function resolveDeclaredElement(level, typeCode, parentId, family) {
   if (!originLevelPresent(level)) return null;
   if (level.id) return assertDeclaredElement(level, typeCode, parentId);
   const lockKey = `${typeCode}:${parentId ?? "root"}:${level.nom_propose.toLocaleLowerCase()}`;
   await database.query("SELECT pg_advisory_xact_lock(hashtext($1))", [lockKey]);
   const matches = await findDeclaredElement(typeCode, parentId, level.nom_propose);
   if (matches.length > 1) throw businessError("Plusieurs éléments correspondent à cette origine déclarée", "ORIGINE_DECLARATION_AMBIGUOUS");
-  if (matches.length === 1) return matches[0];
-  const typeResult = await database.query("SELECT id FROM type_element WHERE code = $1", [typeCode]);
-  if (!typeResult.rows[0]) throw businessError("Le type d'élément déclaré est introuvable", "ORIGINE_DECLARATION_INVALID");
-  try {
-    return await createElement(new Element({ id_type_element: typeResult.rows[0].id, nom: level.nom_propose, autres_appellations: null, id_sexe: null, nom_conjoint: null, ville_origine_conjoint: null, rattachement_sup: parentId, etat: true }));
-  } catch (error) {
-    if (error.code !== "ELEMENT_DUPLICATE") throw error;
-    const concurrentMatches = await findDeclaredElement(typeCode, parentId, level.nom_propose);
-    if (concurrentMatches.length === 1) return concurrentMatches[0];
-    throw error;
+  if (matches.length === 1) {
+    if(level.representant_demandeur) throw businessError("L’élément proposé existe désormais. Son association ne peut pas être remplacée automatiquement.","ORIGINE_REPRESENTANT_EXISTANT");
+    return matches[0];
   }
+  const result = await createFamilyInTransaction(family.repository,{type:typeCode,nom:level.nom_propose,parent_id:parentId},family.ctx,
+    level.representant_demandeur ? {personId:family.personId,personIsNew:true} : {});
+  family.created.push(result);
+  return {id:result.element_id,nom:level.nom_propose,rattachement_sup:parentId,type_code:typeCode};
 }
 
-async function resolveDeclaredOrigin(origine, fallbackId) {
+async function resolveDeclaredOrigin(origine, fallbackId, family) {
   if (!origine) return fallbackId;
-  const razambe = await resolveDeclaredElement(origine.razambe, "RAZAMBE", null);
-  const taranaka = await resolveDeclaredElement(origine.taranaka, "TARANAKA", razambe?.id ?? null);
-  const sampana = await resolveDeclaredElement(origine.sampana, "SAMPANA", taranaka?.id ?? null);
+  const razambe = await resolveDeclaredElement(origine.razambe, "RAZAMBE", null, family);
+  const taranaka = await resolveDeclaredElement(origine.taranaka, "TARANAKA", razambe?.id ?? null, family);
+  const sampana = await resolveDeclaredElement(origine.sampana, "SAMPANA", taranaka?.id ?? null, family);
   return sampana?.id ?? taranaka?.id ?? razambe?.id ?? fallbackId;
 }
 async function validateDonneesReferences(donnees) {
@@ -872,13 +879,12 @@ function getNormalizedStoredDraft(donnees) {
   return donnees;
 }
 
-async function createPersonneDepuisBrouillon(demande) {
+async function createPersonneDepuisBrouillon(demande, familyContext) {
   const donnees = getNormalizedStoredDraft(demande.donnees);
   const personne = donnees.personne;
-  const idElement = await resolveDeclaredOrigin(
-    donnees.origine_declaree,
-    personne.id_element,
-  );
+  const idElement = personne.id_element;
+  const family = {repository:createTetiaranaRepository(),ctx:familyContext,created:[],personId:null};
+  if (donnees.origine_declaree && Object.values(donnees.origine_declaree).some(v=>v.nom_propose)) await family.repository.lockCreation();
   const statut = await getStatutPersonne(personne.id_statut);
   const estDecede = statut.code === "DECEDE";
 
@@ -923,6 +929,10 @@ async function createPersonneDepuisBrouillon(demande) {
     ],
   );
   const idPersonne = personneResult.rows[0].id;
+  family.personId=idPersonne;
+  const resolved=await resolveDeclaredOrigin(donnees.origine_declaree,idElement,family);
+  if(resolved!==idElement) await database.query("UPDATE personne SET id_element=$2 WHERE id=$1",[idPersonne,resolved]);
+  if(family.created.length) await family.repository.finish(familyContext.operationId,familyContext.actorId,'CREATION_FAMILIALE_INSCRIPTION',digest({demande_id:demande.id,origine:donnees.origine_declaree}),{demande_id:demande.id,operations:family.created});
   const contact = donnees.contact ?? {};
   const contactValues = {
     telephone: demande.telephone,
@@ -1233,8 +1243,8 @@ export async function creerCompteMembreDepuisDemande(body) {
   }
 }
 
-export async function validerDemandeInscription(id, body, idCompteAdmin) {
-  const { commentaire_admin: commentaireAdmin, role: roleCode } =
+export async function validerDemandeInscription(id, body, idCompteAdmin, auth = null) {
+  const { commentaire_admin: commentaireAdmin, role: roleCode, representant_confirme: representativeConfirmed, ...matchingChoice } =
     normalizeAdminTreatmentBody(body, true);
   const adminId = normalizeUuid(
     idCompteAdmin,
@@ -1254,7 +1264,10 @@ export async function validerDemandeInscription(id, body, idCompteAdmin) {
     }
 
     const roleAttribue = await getRoleByCode(roleCode);
-    const idPersonne = demande.id_personne ?? (await createPersonneDepuisBrouillon(demande));
+    const selfDeclared=Object.values(demande.donnees?.origine_declaree ?? {}).some(v=>v?.representant_demandeur);
+    if(selfDeclared && representativeConfirmed!==true) throw businessError("Confirmez explicitement l’identité du demandeur représentant.","ORIGINE_REPRESENTANT_CONFIRMATION");
+    const matchedPerson=await resolveRegistrationChoice(auth,demande,{...matchingChoice,commentaire_admin:commentaireAdmin});
+    const idPersonne = matchedPerson ?? (await createPersonneDepuisBrouillon(demande,{actorId:adminId,operationId:randomUUID(),auth,scope:'INSCRIPTION',requestId:demande.id}));
     photoTemporaire = demande.donnees?.photo_temporaire ?? null;
     if (photoTemporaire) {
       photoApplication = await applyTemporaryDemandePhoto(

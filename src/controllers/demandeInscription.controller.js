@@ -35,8 +35,8 @@ function handleCreateError(error, res) {
   ) {
     return res.status(409).json({ success: false, message: error.message });
   }
-  if (["DRAFT_FK_NOT_FOUND", "PHOTO_REQUIRED", "TEMPORARY_PHOTO_INVALID", "TEMPORARY_PHOTO_NOT_FOUND"].includes(error.code)) {
-    return res.status(400).json({ success: false, message: error.message });
+  if (["ORIGINE_DECLARATION_INVALID", "DRAFT_FK_NOT_FOUND", "PHOTO_REQUIRED", "TEMPORARY_PHOTO_INVALID", "TEMPORARY_PHOTO_NOT_FOUND"].includes(error.code)) {
+    return res.status(400).json({ success: false, code: error.code, message: error.message });
   }
   if (error.code) {
     console.error(error.code);
@@ -46,13 +46,14 @@ function handleCreateError(error, res) {
 }
 
 function handleTreatmentError(error, res) {
+  if(error.code?.startsWith('REGISTRATION_'))return res.status(error.status??409).json({success:false,code:error.code,message:error.message});
   if (error.code === "DEMANDE_NOT_FOUND") {
     return res.status(404).json({ success: false, message: error.message });
   }
-  if (["ORIGINE_DECLARATION_INVALID", "DRAFT_FK_NOT_FOUND"].includes(error.code)) {
+  if (["ORIGINE_DECLARATION_INVALID", "DRAFT_FK_NOT_FOUND", "ORIGINE_REPRESENTANT_CONFIRMATION"].includes(error.code)) {
     return res.status(400).json({ success: false, code: error.code, message: error.message });
   }
-  if (["ORIGINE_DECLARATION_AMBIGUOUS", "ELEMENT_DUPLICATE"].includes(error.code)) {
+  if (["ORIGINE_DECLARATION_AMBIGUOUS", "ELEMENT_DUPLICATE", "ORIGINE_REPRESENTANT_EXISTANT"].includes(error.code)) {
     return res.status(409).json({ success: false, code: error.code, message: error.message });
   }  if (error.code === "DEMANDE_NOT_PENDING") {
     return res.status(409).json({ success: false, message: error.message });
@@ -60,6 +61,7 @@ function handleTreatmentError(error, res) {
   if (error.code === "DRAFT_INVALID" || !error.code) {
     return res.status(400).json({ success: false, message: error.message });
   }
+  if (error.code?.startsWith('TETIARANA_')) return res.status(error.status ?? 409).json({success:false,code:error.code,message:error.message});
   console.error(error.code);
   return res.status(500).json({ success: false, message: "Erreur serveur" });
 }
@@ -136,6 +138,7 @@ export async function uploadPhotoTemporaireDemande(req, res) {
   }
 }
 export async function addDemandeInscription(req, res) {
+  if(req.body?.id_personne!=null)return res.status(400).json({success:false,code:'REGISTRATION_SELF_DECLARATION_REQUIRED',message:'Renseignez votre identité. Le rapprochement sera examiné par un responsable.'});
   try {
     res.set("Cache-Control", "no-store");
     const result = await createDemandeInscription(req.body);
@@ -205,6 +208,7 @@ export async function validerDemandeInscriptionController(req, res) {
       req.params.id,
       req.body,
       req.auth.compte.id,
+      req.auth,
     );
     return res.json({
       success: true,

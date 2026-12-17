@@ -1,3 +1,4 @@
+import {privateGenealogyResponse} from '../services/tetiaranaPrivacy.js';
 import express from "express";
 import {
   all,
@@ -25,15 +26,17 @@ import {
 import { optionalAuth, requireAuth } from "../middlewares/auth.middleware.js";
 import { requireBusinessAdmin, requireRole } from "../middlewares/role.middleware.js";
 const r = express.Router();
+r.use(requireAuth,privateGenealogyResponse);
+const privateGenealogy = (_req, res, next) => { res.set("Cache-Control", "no-store"); next(); };
 r.get("/element/:id_element/descendants", optionalAuth, descendants);
 r.get("/element/:id_element", optionalAuth, element);
-r.get("/:id/profil", optionalAuth, profil);
-r.get("/:id/ascendants", optionalAuth, ascendants);
-r.get("/:id/descendants", optionalAuth, genealogicalDescendants);
-r.get("/:id/fratrie", optionalAuth, fratrie);
-r.get("/:id/conjoints", optionalAuth, conjoints);
-r.get("/:id/famille", optionalAuth, famille);
-r.get("/:id/foyer", optionalAuth, foyer);
+r.get("/:id/profil", requireAuth, privateGenealogy, profil);
+r.get("/:id/ascendants", requireAuth, privateGenealogy, ascendants);
+r.get("/:id/descendants", requireAuth, privateGenealogy, genealogicalDescendants);
+r.get("/:id/fratrie", requireAuth, privateGenealogy, fratrie);
+r.get("/:id/conjoints", requireAuth, privateGenealogy, conjoints);
+r.get("/:id/famille", requireAuth, privateGenealogy, famille);
+r.get("/:id/foyer", requireAuth, privateGenealogy, foyer);
 r.get("/:id/foyer-forme", requireAuth, foyerFormePreview);
 r.get("/:id/foyer-persistant", requireAuth, foyerPersistant);
 r.get("/:id/confidentialite", requireAuth, getConfidentialite);

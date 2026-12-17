@@ -168,6 +168,7 @@ export async function getCategories(req, res) {
 }
 
 export async function getPublics(req, res) {
+  res.set("Cache-Control", "private, no-store");
   try {
     return res.json({
       success: true,
@@ -196,6 +197,7 @@ export async function createBrouillon(req, res) {
 }
 
 export async function getBrouillon(req, res) {
+  res.set("Cache-Control", "private, no-store");
   if (!isUuid(req.params.id)) return invalidId(res);
   try {
     const brouillon = await getSosoKevitraById(

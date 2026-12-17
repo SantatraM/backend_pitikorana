@@ -53,7 +53,15 @@ function createElementFromBody(body, existing = null) {
   });
 }
 
-function handleWriteError(error, res) {
+function handleWriteError(error, res, lang = "fr") {
+  if (error.code === "P0001" && typeof error.message === "string"
+      && error.message.startsWith("TETIARANA_HIERARCHIE_ASSOCIEE:")) {
+    const messages = {
+      fr: "Cet élément est associé à une personne ou justifie une filiation. Résolvez ou retirez les associations concernées avant de modifier son niveau ou son rattachement.",
+      mg: "Efa mifandray amin’olona na manamarina rohim-pihavanana ity singa ity. Alamino na esory aloha ireo fampifandraisana voakasika vao manova ny ambaratonga na ny singa iankinany.",
+    };
+    return res.status(409).json({ success: false, code: "TETIARANA_HIERARCHIE_ASSOCIEE", message: messages[lang === "mg" ? "mg" : "fr"] });
+  }
   console.error(error);
 
   if (error.code === "HAS_CHILDREN" || error.code === "ELEMENT_DUPLICATE") {
@@ -198,7 +206,7 @@ export async function editElement(req, res) {
       data: elementModifie,
     });
   } catch (error) {
-    return handleWriteError(error, res);
+    return handleWriteError(error, res, req.query?.lang);
   }
 }
 

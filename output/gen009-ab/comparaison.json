@@ -1,0 +1,15 @@
+{
+  "corps_actif_identique_sql34_apres_CRLF_LF": true,
+  "empreinte_sql43_livree": "d85702c970ee6db625d8fc7ff99731cec4cbb8aa4e06cdf91037f03d25e85ef3",
+  "source_SQL43_non_modifiee_depuis_rapport": true,
+  "contraintes_actuelles": 22,
+  "index_actuels": 7,
+  "colonne_non_attendue_lu_at": true,
+  "frontend_inscription_analyse_statique": {
+    "recherche_publique_exige_session": true,
+    "referentiels_getElements_exige_session": true,
+    "Promise_all_rejette_chargement_global_si_getElements_refuse": true,
+    "recette_HTTP_et_visuelle": false
+  },
+  "fin": "2026-12-16T10:30:04.369415+03:00"
+}

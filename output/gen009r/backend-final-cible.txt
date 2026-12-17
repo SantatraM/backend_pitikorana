@@ -1,0 +1,15 @@
+✔ inscription publique : identifiant personne refusé uniformément sans recherche nominative (2.415ms)
+✔ référentiel public : seulement classement autorisé, aucun représentant ni lien généalogique (1.6854ms)
+✔ rapprochement réservé aux décideurs existants, jamais au membre ou anonyme (1.3323ms)
+✔ homonyme : pas de fusion implicite, confirmation explicite, création distincte motivée (1.2198ms)
+✔ rapprochement : compte concurrent et association représentante refusés, anciennes demandes préservées (0.8061ms)
+✔ arbre commun : trois modes réels indépendants du classement, frontière progressive conservée (3.1621ms)
+✔ SQL44 : garde stricte issue de GEN009A, corps final SQL43, aucun rejeu ou effacement (13.5114ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 403.0471

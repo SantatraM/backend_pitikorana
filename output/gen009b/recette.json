@@ -1,0 +1,424 @@
+{
+  "debut": "2026-12-16T08:59:06.770Z",
+  "tag": "GEN009B-dfdd6b3d",
+  "checks": [
+    {
+      "name": "PIN_PERSONNEL_INSCRIPTION_ADMIN",
+      "pass": true
+    },
+    {
+      "name": "PIN_PERSONNEL_INSCRIPTION_PASTEUR",
+      "pass": true
+    },
+    {
+      "name": "QUATRE_COMPTES_FICTIFS_AUTHENTIFIES",
+      "pass": true
+    },
+    {
+      "name": "ANONYME_REFUSE_/api/personnes",
+      "pass": true
+    },
+    {
+      "name": "ANONYME_REFUSE_/api/tetiarana/catalogue",
+      "pass": true
+    },
+    {
+      "name": "ANONYME_REFUSE_/api/elements",
+      "pass": true
+    },
+    {
+      "name": "ANONYME_REFUSE_/api/demandes-inscription/recherche-personne",
+      "pass": true
+    },
+    {
+      "name": "REFERENTIEL_PUBLIC_MINIMAL",
+      "pass": true
+    },
+    {
+      "name": "CREATION_IDEMPOTENTE_RAZAMBE",
+      "pass": true
+    },
+    {
+      "name": "CREATION_IDEMPOTENTE_TARANAKA",
+      "pass": true
+    },
+    {
+      "name": "CREATION_IDEMPOTENTE_SAMPANA",
+      "pass": true
+    },
+    {
+      "name": "CLASSEMENT_SANS_FILIATION_AUTOMATIQUE",
+      "pass": true
+    },
+    {
+      "name": "ENTREE_RAZAMBE",
+      "pass": true
+    },
+    {
+      "name": "ENTREE_TARANAKA",
+      "pass": true
+    },
+    {
+      "name": "ENTREE_SAMPANA",
+      "pass": true
+    },
+    {
+      "name": "PIN_ERRONE_REFUSE",
+      "pass": true
+    },
+    {
+      "name": "MEMBRE_DECISION_REFUSEE",
+      "pass": true
+    },
+    {
+      "name": "JUSTIFICATIF_PRIVE",
+      "pass": true
+    },
+    {
+      "name": "CORRECTION_ACCEPTEE_ADMIN",
+      "pass": true
+    },
+    {
+      "name": "REFUS_PASTEUR",
+      "pass": true
+    },
+    {
+      "name": "COMPLEMENT_ET_RETOUR_ATTENTE",
+      "pass": true
+    },
+    {
+      "name": "SIGNALEMENT_LIBRE_JAMAIS_APPLIQUE",
+      "pass": true
+    },
+    {
+      "name": "FILIATION_REELLE_ACCEPTEE_PASTEUR",
+      "pass": true
+    },
+    {
+      "name": "MODE_REEL_ASCENDANTS",
+      "pass": true
+    },
+    {
+      "name": "MODE_REEL_FAMILLE",
+      "pass": true
+    },
+    {
+      "name": "MODE_REEL_DESCENDANTS",
+      "pass": true
+    },
+    {
+      "name": "PERSONNE_ORDINAIRE_SANS_RELATION",
+      "pass": true
+    },
+    {
+      "name": "IDENTITE_MASQUEE_ba867b3f-49ed-48aa-8f45-5c9de22c79e8",
+      "pass": true
+    },
+    {
+      "name": "IDENTITE_MASQUEE_famille",
+      "pass": true
+    },
+    {
+      "name": "IDENTITE_MASQUEE_arbre?mode=FAMILLE",
+      "pass": true
+    },
+    {
+      "name": "PAS_FUITE_RECHERCHE_CATALOGUE",
+      "pass": true
+    }
+  ],
+  "fixtures": {
+    "accounts": [
+      {
+        "authId": "b578ac6c-9987-464a-8884-33c090857b25",
+        "role": "ADMIN",
+        "id": "4208ec9a-b930-44d1-8701-af7d58a2fa20",
+        "personId": "d773e560-6514-41f6-aa49-3ded2540ce66",
+        "suspended": true,
+        "authBanned": true
+      },
+      {
+        "authId": "5d6f9fa1-de3b-4cd9-a577-ca35d7ec3ee5",
+        "role": "PASTEUR",
+        "id": "f71c7fd6-8829-46b0-b9fc-64473203a819",
+        "personId": "962ea103-d843-4047-9d75-909cac6f4770",
+        "suspended": true,
+        "authBanned": true
+      },
+      {
+        "authId": "273974a3-f04d-4f2b-b432-f03819cd0f03",
+        "role": "MEMBRE",
+        "id": "8342c601-f991-4ea2-b40b-9c1ce75d34d5",
+        "personId": "a7f49507-72b8-4578-97ee-b2cab8fcad1e",
+        "suspended": true,
+        "authBanned": true
+      },
+      {
+        "authId": "0a248f51-c341-47fe-9088-251b56798f27",
+        "role": "MEMBRE",
+        "id": "0bbe1b02-a726-49a8-970b-0193a9767263",
+        "personId": "3f7b5260-e578-44ac-9fc0-3d344fcaf531",
+        "suspended": true,
+        "authBanned": true
+      }
+    ],
+    "people": [
+      "d773e560-6514-41f6-aa49-3ded2540ce66",
+      "962ea103-d843-4047-9d75-909cac6f4770",
+      "a7f49507-72b8-4578-97ee-b2cab8fcad1e",
+      "3f7b5260-e578-44ac-9fc0-3d344fcaf531",
+      "bb104673-0a87-49d7-a5da-1ba956bee7cc",
+      "044ea73f-4fbf-4efe-9303-3acb9dfa4f64",
+      "ba867b3f-49ed-48aa-8f45-5c9de22c79e8",
+      "2f6e1d6e-5f1f-4f78-8f5b-03e304ac4d5c",
+      "86234de8-6a36-4157-9ba9-6880993d4bfd"
+    ],
+    "families": [
+      {
+        "operation_id": "c157fffa-c01e-44ac-ad37-85fd3e1ce109",
+        "element_id": "71984b56-cace-4ee0-97c1-28fc47a21288",
+        "personne_id": "bb104673-0a87-49d7-a5da-1ba956bee7cc",
+        "filiation_differee": false,
+        "type": "RAZAMBE"
+      },
+      {
+        "operation_id": "ad57232c-80d6-417e-b097-3ea59dc43782",
+        "element_id": "66a15234-197b-4e94-91af-14c1567fc09b",
+        "personne_id": "044ea73f-4fbf-4efe-9303-3acb9dfa4f64",
+        "filiation_differee": false,
+        "type": "TARANAKA"
+      },
+      {
+        "operation_id": "f16ebb1b-bcce-4121-bbaa-ba6beb69841c",
+        "element_id": "89b7a6bf-9253-49f7-a357-7af5f7972824",
+        "personne_id": "ba867b3f-49ed-48aa-8f45-5c9de22c79e8",
+        "filiation_differee": false,
+        "type": "SAMPANA"
+      }
+    ],
+    "corrections": [
+      "7cddc59b-184a-4a46-80ac-5f2bbc413e90",
+      "dcaa5729-e0b5-45ef-b12c-294dab4e767f",
+      "b60cc191-2e1a-49e2-af6f-09f8ad41b2a6",
+      "af5ad82f-5bbb-49e1-8edc-6b12aea79734"
+    ],
+    "pieces": [
+      "08870a62-2e04-44db-a8a7-b1d8e54c75af"
+    ],
+    "requests": []
+  },
+  "targetConfirmed": true,
+  "protectedFilesBefore": {
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\admin\\ModifierMonProfilAdminPage.tsx": "0078718275c440b20157eb0093fc706bd8ae90c7dc1a05b7303ddb7774cad3f1",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\admin\\MonProfilAdminPage.tsx": "f323d9d028d310a1917e5036d2be5ae157bcbc13dc9060c328edf53afd909d42",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\membre\\ModifierMonProfilMembrePage.tsx": "01c9bfad0cb5a7d62c2794faacbe98b083128b7c5c74fe92ff1448596b2304e8",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\membre\\MonProfilMembrePage.tsx": "b95d35cb2e5c94009a2a820518382d9029041633389d53515c25255d39644a06",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\PersonneProfilPage.tsx": "cef9d08632be0d1396e2394334be25eaa6eb73276ba77e2115159d47f7dc3a33",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\personne\\PersonneProfileContent.tsx": "454493aa3291788ea2f59bf5faadbc22b9ecf6728141d7aa04b0bfedcc38c11c",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetiarana\\GenConsolidation.css": "370b631835f10744b9ffa1458347c1da69f62b2ad42d742311ba8abd09b4caaf",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetiarana\\genConsolidation.ts": "bcd8ceaa8f98e8ec72deb26334a23ca28376e9add236aedbb755d32e53140bd1",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetiarana\\GenealogyPrivacy.tsx": "f5b596b512edf9054a091f9eab827e25a5b71cd132fef95e10783bc05cc8fa99",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetiarana\\GenealogyProfileTools.tsx": "a7b2a8feec9aa407d897c0f206bfc8153e02194b489d4680f82715a8bb99a757",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetiarana\\hooks.ts": "11e62fd0fb3d9cc9d042a3fa685c93feed41350da0a5abcc2f45c28074a9cb8f",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\admin\\AdminSidebar.tsx": "2171bec78284dde743ec91491af9aa2a6eccd5d6611c7b25a945074d32761b89",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\layout\\AppLayout.tsx": "22d561ef7a823ba41d795e832d9d86f298dee81f5395ea6b7f814a7003b1b7fa",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\layout\\PersonnesLayout.tsx": "7328b875e53df5c03afe75e2d98c8df8988d345b6f6683f1018dcc85eaeedc0e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\layout\\PublicNavigation.css": "c40ad8e7cc363f3b73c4de540524677dc971cac9e8c7541bc2a50c713b542275",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\layout\\PublicNavigation.tsx": "54eff34eea0854e303a43ebfe36a12f810636c5713ea868e01cda9989570c33a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\layout\\SidebarBrand.tsx": "658ecaa1d8d26258ab109fa04e28fddb48e438514bd609d9c158018eae1517b3",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\layout\\SidebarLight.css": "4275c82aea0c23eba48a2b8aba5cae309825413d5ed930c3a4d905a54bfbb5dd",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\membre\\MembreSidebar.tsx": "0922f1c9fbbba49d7817aaa5f7aac24a2b4b010b24958909bf739914e0c67ac6",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\controllers\\tetikasa.controller.js": "1a0198a10ab6b818c5eb45dfd4458bbe88aa96616ecd004929fe2fe745c0e82c",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\controllers\\tetikasa.controller.js.backup-20261019-043149": "075fada2ef2baeec579f7fe5830686c21a7dd02619196a72f306f449fa4a42fc",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\controllers\\tonona.controller.js": "0535af15a6056847c97d93d642a3e965eb3ecce849cb016eea867cc469f846f1",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\routes\\tetikasa.routes.js": "901f21ccc3cd026ae7c7cc4c4d00e2efc1758a16a4e5af06e0714ed92820c409",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\routes\\tetikasa.routes.js.backup-20261019-043149": "812f143df8518c07883455c57158c4ba103293c28ec11219d082f34d6aab6c16",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\routes\\tetikasaCash.routes.js": "e043f6224bb768e61643945d6706cf8cd91183030630104caafc79840672e1d6",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\routes\\tetikasaDelivery.routes.js": "af1e3aede426b31de95f79d553966deb5f1254bb0408c2761ab4028c6df8122f",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\routes\\tetikasaParticipation.routes.js": "333906e419524aaab315b6f7b4b2de427c78123c95cf6eeef1507ca5958231db",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasa.service.js": "59124d6ad9a0f5cd9fe96fd4c66ef4d050100966f2df8642e4f747496292deaf",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasa.service.js.backup-20261019-042150": "7182ee194bf2906824be1f5d4691fca7e5ed221a95df929abf6d473cf8568b47",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasa.service.js.backup-20261019-043149": "3ec90825ecd2752705514a7a3c21367eefb9c1a50d8d6cad3c22645c31a7bc5e",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaCash.service.js": "d0c5c5490f53cea75ab539155290db5e9d3be438c27e631f5e27bdc797eb7fa9",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaCashLedger.js": "1e129f4ad4c78a9653203e181f4ef890a50479393c599b5105e01254ff3d09be",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaDelivery.policy.js": "64d544b75f41bdefa34894502f8e56a78dc51e0c8510bfef311122835995add2",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaDelivery.service.js": "48010dd9a89f7559e3276dd8570b374921c3df0e18e761a19b70f0ebc7075705",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaFinance.policy.js": "1eef669ffbe74e607ccbed35fc64122628453287ab0c30c109305f271b34a85d",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaFinancePin.service.js": "eaebd652a6ee53541f15db9e1579c457a0cc911567e66bd768f50ebc2bd45566",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaParticipation.policy.js": "4534af06f6e08a675767ff030b7643ce9dcf117b384f7f8d3606c144e5cdd790",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaParticipation.service.js": "9a1882e289c3c371fc69bcd40c74fa180eaf670ec49fa0d75a2cee75928b1ecb",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaParticipationRead.js": "2057b5a4a8effe10c621be2215db1f84e451897c873c35eef857671daa06f8cd",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaParticipationRead.test.mjs": "9abc32d32f2eca13d73e089d285631953bd52fc96152deccaad9157dc8053081",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaReceiptPdf.fixtures.js": "06ad5d75f4d4b3d7950eecf5d767cd33cf9f8bcdd84708c643ecfad2f80ea6b6",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaReceiptPdf.js": "a9bcc0bae1869a7d1371c4cdf18cc83e63d5df46a800472618a3173461b7cb1c",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaReceiptPdf.test.mjs": "79349f3022ddb40e1e4e345e19ca501428249099f49b105cdeb80cd980fe0749",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaReceiptRead.test.mjs": "5133ada54140a1a8cce288ffab17368f366c0b7800003e10b1d3933796c973af",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaReception.policy.js": "cdcae0d192d7fb6ae0ed702091bc867e639051e220bd8c3972b37cd98cc9c2bf",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaReception.repository.js": "627bc7adfec27d45b554a1aca0075246ee5a305435c6658fe3d0cf6fecd18a8a",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tetikasaReceptionConfiguration.service.js": "d1b334919d776e689f7100fabaed80ec675562d4ac26cf7cb7c617bd754615c4",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\tonona.service.js": "81af5acfa1e6c337e726a5e1b9029c18500affa09a37d3af9fc19e8725cda155",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\assets\\tetikasa\\FONT-LICENSE.txt": "5eb259e0dead1382c11278ecfcfedd9b805495941f1a76d75c5fd2223352ef61",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\assets\\tetikasa\\receiptAssets.js": "ef3c6879b55c938933f4cd846661786353a7b039f4ed9d9790db5644d2d3db07",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\19_tetikasa_v1.sql": "e26143fd287083a00ada07173fcf1996e5b9865f9d3b66111e20aa0cc07f0848",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\20_tetikasa_statuts_validation.sql": "e437f9ea6bd9613aba54db8ef58ef8db52ae8ccb190114175b741594fee11174",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\21_tetikasa_statut_misokatra.sql": "da9a1cccdb327a50f54600a556652270967fcc314ad9f12449433a6a96c87e70",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\36_tonona_v1.sql": "f1fdce961cce785b610aed27690dfafdc2b488c186f0ec81de70eb1b86c88674",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\37_tetikasa_historique_tonona_date.sql": "69440593360b8aa5f5efb517aa102815c193bb4df383cde5ec8fdd0dc5fdc0f8",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\38_tetikasa_participations.sql": "b5c441f7c0f660861299d935ca426041a519e876280fbdc6fc4c8f2c5e2c7362",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\39_tetikasa_participation_integrite_fix.sql": "7ad77aa46bccf11ea9d6aed59c2b896548fec19ee17b05a6d2e429767129c587",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\40_tetikasa_tahirim_depenses.sql": "221219417e35f447e11ee3ad62a120378dca613dbcfad478db39b7051aaa5f31",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\41_tetikasa_realisation_cloture.sql": "05ea5ed540327152813af680fc75745040f3516eaeb1ef46d10cf68d0c94de98",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\42_tetikasa_moyens_reception.sql": "9986adf817862cae76473e1837d8e9eb352b5172ef3b75f9780c1531f77aa9f2",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-bloc-d-verifications.sql": "6a247823c79226a268a507ae78138b6863a04c8be6c74bf5cee0446275ca23bb",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-bloc-d.md": "a01800894e32a9c8e5fa55e3134e6d7cef19bb2a05ff6baab1c52c0e3d48b78e",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-cash-verifications.sql": "b64371a59341afd787afc88fdcac2a56803a5027e9a48b58616acd6ff1c575be",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-moyens-reception-avant.sql": "b1e97615ba554830e515dcda47d13c68f9d74c6628c6a8a0b02df1960b0e61df",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-moyens-reception-verifications.sql": "8150c44cfc6faa3f68930b18cad027b320143adbf21de087a219d8185de5361d",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-moyens-reception.md": "1f91c2017d07fa61bc4f4759e93a494169b576f28a45a417dcb204040600429e",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-participations-verifications.sql": "1d620e32b7e4a699107800dfe715bd2b17d43c3957fbabecf8416e2b185753b9",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\docs\\modules\\tetikasa-receptions-pdf.md": "6ff34ae749cc86afe9273af2725627e25bc545b5809e32f81c0147cba8973320",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\api\\tetikasa.ts": "924536bf894feb131d25e8a6fdc13eeb84b7c460e5039c638c7a302abf574e63",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\api\\tetikasaCash.ts": "6f35637f0773c85b1d13fddacb42e0377d104d808e04fab992e702c2de6097f4",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\api\\tetikasaDelivery.ts": "f77fd15bf6071356b069dcb972c1461a1e3988e2012e92b5c5a9c508143cf412",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\api\\tetikasaParticipation.ts": "80c260073eb646256417a6e11a4b469da62edc54d28169848d0284424ccacf67",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\api\\tetikasaReception.ts": "67a88fa4ba00e7e523c625725daf418ce08143ec4db8636e90f1f7c76a555d23",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\api\\tonona.ts": "d0b43c4d3961d79e01ade66c8dba93900be14de3bcc063b0a6aa9b81f8a29589",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\i18n\\tetikasaCash.ts": "776fd49096a99f3639b5cdb7cab0050262cbbbc2b85de02d0f499f2eae321da8",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\i18n\\tetikasaDelivery.ts": "b184207c9dcb4e5da4efd3728818696d014c0124b29a8c49e54a5ae7004e82b2",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\i18n\\tetikasaFinance.ts": "5a9658fc9b14c52a265427e461a47e0ec7ba4a0ba0070ad30c4944e6c3f1165e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\i18n\\tetikasaReception.ts": "3fa6a08372584e5d623d25917fa1beb802e0b52564e0f5b28242cd6df382be9c",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\types\\tetikasa.ts": "8565cda9da8f06c57e26909a290e56d6733015223a0e243ac06e0ca6e1cc45d7",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\types\\tetikasaCash.ts": "906391ad7981f854a53e649ca35ae19094d53dffdb1579975e6c16261b7b0d51",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\types\\tetikasaDelivery.ts": "91ff2d798e9f9af51531c345fd206d4ed38a81f4305e6418f16786466a73e39a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\types\\tetikasaParticipation.ts": "eac5a34abe6d4cfd4ebcb65a48098f083e6985d2d5f0f20d7a926a1e9566a9cd",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\types\\tetikasaReception.ts": "b73a81a4e671d9e51b0aa10fbebeb8c1a4aa214914fc7bac2a97cda49bb823e9",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\types\\tonona.ts": "02fe58c801c191ee7944b6d2944428059832ac43831edd23911bc322b1b60b15",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\utils\\tetikasaBudget.ts": "beb471662c9a2af3646d8531521000b54c885110e9ebd865561e28e74dceec06",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-cash.test.mjs": "003ca0ecc842de157a05962ad22e2f4e8eca0e2ca2a4006b4f290227fe7a72bf",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-consolidation.test.mjs": "219956dba5a6e30aad95c3c40740742e0785affd8f21d94c96153d16522656c1",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-creation.test.mjs": "276f4952693dd1c15b82194b0eedcf0c4ccaa62112d66144d2db60edb1a0392e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-delivery.test.mjs": "099150fed75f6d91268767828e24ce6303d2137b500fa6c2f67e765358e4f998",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-detail-presentation.test.mjs": "10d470cb7550d4e0f9dd9a7c7ca0e3afac504012c8329be213e98f9478952e10",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-draft-edit.test.mjs": "d664de18a40d6f53864ef2be53aaf593ffb9580c6256f688f611de0ca58c9513",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-finance.test.mjs": "8a873369124d377c7ef70d344ebdf018378b19092d05055019ac187cd1098e55",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-list-presentation.test.mjs": "c47576e91e94a94d01bdee265a3092985cac89fd7f03655c824c885e9c95ce86",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-manual-observations.test.mjs": "50be39b7eb8556bfb0162e3ba06db8199ea26e01c41333f7cac99bccb55343df",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-opening.test.mjs": "c22e87726834cf2009f8b1a34c5f4ffbc3263c22a04d262d61f93e4ab996a995",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-participation-corrections.test.mjs": "96fe812297ff0212d337fe1e0840d765badaed577dc76e5ef36d7bc70fa95f6e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-participation-presentation.test.mjs": "b35df3438a0dee9145c73b540e7002a4aa060c012d53bd7f84f0c967ea787c1e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-participation.test.mjs": "522d500a960c57691ec8f2f3a2c64117b8f810dd4c95e7c616b7b52aa3c6f96d",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-planning.test.mjs": "4323bfc1d6263f898584d4af0f8f8b985b9f226f9791643b91c80dc92cd58311",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-reception.test.mjs": "1901f0f2bbea7c31ce6a59ebfb5b2e43523f7e347a491db4fe051b357d418e40",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-spaces.test.mjs": "47ee19e0f4c256c71f5e3a133b58a85be9c4726527bda57788cfef16f3e99502",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-transparency-presentation.test.mjs": "0596fd58aa77728dfb9b9830cb3a4bf3c3f641e8c111610e6b3bb027a7e67e59",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-trust.test.mjs": "2875d173b839fea0bd76d5e4e0d1c617152e02a4ff7ea82514e79718a73a9520",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasa-ui.test.mjs": "7e43be3f7a92782af2fa8fedda79461d33217c7e2f6c740091be314ad8f0b1fe",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\Tetikasa.css": "dd71807b8d70a277131c16ab45f083760182a513ee0aee940dc57af8ae16e371",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\Tetikasa.css.codex-backup-20261014-081506": "71da39655fd874d9c4897c321ea7b3cb686e16e591a2598b198d47f455b24680",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\Tetikasa.css.codex-backup-20261014-082014": "d776cf759da4b5fcb3935991788ee109e9f22ceb8c93349fdb517b8748be46f7",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\Tetikasa.css.codex-backup-20261014-084013": "a67787194be606f471386595cb6a943ac35e550bac8f9405ec9f794c102e5cfc",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\Tetikasa.css.codex-backup-20261014-084533": "d0259c67a6af2e8070139858302b5b720fa0d416ca12d056e10546f7245dd0d8",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaCashPage.tsx": "11f08144e1e56670ab190c886d26d6281cb476ee47a1e0ea0827e1ddd4c6c516",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaCreate.css": "4dc212a87ae78bf5c049c157b1da2ebf6659390a9c668aac08c9c1468e9a8b2c",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaCreatePage.tsx": "485de822c84cd823a92cb97eab05d0da2d5ea8947e39257f882e72ad5b5da3b7",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tetikasaCreateValidation.ts": "48a72719c61cd421e0188dfe1daf877f0dd904d221d38ef730783362d12b46ed",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaCreationUncertainAlert.ts": "aec30133bde6aef4ff50189116d80fe11bd19ad8d7edc8b2ce60b4c9b028688a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaDetailPage.tsx": "ed9935bf694d1fdc029c1c8554228c624c4cdbc4a1fc401fe8d6f243ce959c52",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaDraftEdit.css": "e223f402a1f1afff24c6bb8c45563b68d97fc7ca37272e5b473902c0c6f76f66",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaEditPage.tsx": "458d138e7be10bb9ea8aa76790c67ce6452f9f251c8e1534c1279e0282d90ada",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaHabilitationsPage.tsx": "a9ffb0651dd72de0672c39c0828c4cbec1a6f4d77cd4fbfa28c1f0ba093dc067",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaListPage.tsx": "5dbc3e480d1d2434a84cfdefb73b26f749ef7ef34bfe313022e5d029d0118520",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaListPage.tsx.codex-backup-20261014-081506": "6f694a27d2ca6d40cddbac2f8ba0a4038a80187b038808f6fb95b3a872bfecd5",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaListPage.tsx.codex-backup-20261014-082014": "740b702a497f349d63cce56da722c34b8a790cb817524ca7efb7f2ad3871e6b6",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaListPage.tsx.codex-backup-20261014-084013": "2363ac96ff11da2c51ce918e07661651f14392ebcc50b1f348373a1196ad757d",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaListPage.tsx.codex-backup-20261014-084533": "962b26f2c5d47f606dac0090a7b2ea7cd9a52f0b6bb85b47c08317870bac4f2b",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaParticipations.css": "1ed16d8dba8d731fa983890007fe287aafa01152b5668b7ddca5390fdac0d4db",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaParticipationsPage.tsx": "7ea373cc3311ecd128e93dabf4c5aba1af55a3250b6a7f9e2e62b1f6864bdbd7",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaPlanning.css": "363da603c1221ea2353c122fbd6662a0a295273cb65cf204d06750d617eaeb93",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaReceptionMeansPage.tsx": "129519dc53923039156524c76c541c3957be1ebf6642ba0117fd51179326aab4",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaTransparencyPage.tsx": "91a9835bdba45061a78c7bfe9c931ac5c9c9784ad0b1415464082bbf0250f5a6",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TetikasaWorkflow.css": "8c235e5203d3894e5f4a90499a9f4ebd4152a37514ab133d8849de69ab2d3276",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tonona-presentation.test.mjs": "e386368ab7d46b36c9a844a9e25a7fd8f49c93ee8a761ac21bc34a17c064e045",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\tonona.test.mjs": "858bbf8c14e5a1056d3527a05d1c3f56175ef9cdae70f51145ff908fedd54b3c",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\TononakoPage.tsx": "93add11139be9db65132ae28390addc264ace925b8da8e8fb7f496fc280ae344",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\participationDisplay.ts": "e345091c2e5f905aa5901c0cd48bff81110a9208e44a45e97d27f6ee613c0e04",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\ParticipationHistory.tsx": "db2b82fd9944b6dd86a8e47ed32418d62ae06dd6f45d6e7bc4a3c402fb8b6e6c",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\receptionFormModel.ts": "79d8690c4b7c8ff766e9698255212f11cb80f68bc7e494367b05efe220cd31fe",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\receptionWorkspaceModel.ts": "bcf52ac38c295a2686ac433a2d241660423eaa3c236f8b4af252e4996514a16f",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\receptionWorkspaceText.ts": "256b0bf35a0a23bdf02a845280e66df9b3b4ec2b188e4d8a7aa82cc89e1e6ff6",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaActionsEditor.tsx": "6fd79b229d69e7c4764b76a7ce971aefac94e6fe3b23ceb305ac962a36b17900",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaBudgetEditor.tsx": "5bdd48f87649515eb7999f33e90472ba66842099ba0e750231bb042e0ce1ec3d",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaDelivery.css": "2e9996cc115316fe3d7144666cff14b51d2924c8975e2b9eccc93694115e189a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaDelivery.tsx": "0f21ed4d7c4090adb7f0e937a434f7f96c1eac31e80e86a663fe3c77fc421c31",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaDetailPresentation.css": "9b77c44521c6b57116ba8a4ac3a1ac1151666ad36a67adecbd20c48a3a931fbe",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaDetailPresentation.tsx": "800e7459d4e9a3393a8efa8a5b0d7fd9c95ad93158041eaf5cca436f95285d3f",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaDraftEditText.ts": "a29ce861bfa11927479c0f9222a62e931903f6ac58477b7656e8ddb1d1776d5d",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaFinancialSettings.tsx": "4669485bf95ed0e994d255ff54680fbd71bb7cb065a51d315e4c2350ebe0dcef",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaFunding.css": "6e7b4ec6cd828b3e4c19e94fbaf851d1d6d7610e9fb316ed700b0061a51ed47a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaFunding.tsx": "57aa7b80074e04ec2c176fd725cd5f7cd47e3c63a93f5f1a7b0140068b2f0151",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaHistoryDisplay.tsx": "86cd17c2ab7c918aa721a70d11d0f373d7518dac8b40deaed74212975bf5481f",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\tetikasaHistoryPresentation.ts": "575e9dc344f0d31eed8aad90bbd2742d4627916418a5083ef8de716f875c4d46",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\tetikasaListData.ts": "c25aa9ed9f82cca202282c1ddc7d2f2f2763feb8b620e9062721b404c4ceaa3a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaListPresentation.css": "0b41e294f911b68ec5d3ec9921299fa7d6f305bdae328f1f24c20d4f143c5224",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaListPresentation.tsx": "23df04a972ee11b8935828a3a89f53d4b36860e2938f51d5f72f99d1bdce5901",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaNavigation.css": "2ebf206b4ce2e999be03090a264770f6d9d7c1eccb5db27bdfa45a11fc1ba585",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaNavigation.tsx": "4a8e0aaabc11aadf147781c220ad2cc5068fa107a3af876645a39e0e9b37c507",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\tetikasaNavigationData.ts": "3b4f695a850fa2f5a678b3e8e0fb5a3fd6793701d96ab4fb98193f12a232f2b6",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaParticipation.css": "a6b0d937c33512c5ba9d0aed7018e2037c534edc7ebdaff17d8df5389bf583ad",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaParticipationPresentation.css": "41f58950032cc58727211d178fc982c53951fc2e116130c14105d2a9efd2b1ec",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaParticipationPresentation.tsx": "4a089f19e0f7f6091c6611d5191c1eabffa6476ddf124e3194b0593d545b35ec",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaParticipationSection.tsx": "0a10b881342bc2e235688a9a6a385918caefb3f74239514ac28ee288b689ef39",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaProjectPicker.css": "2490c937f283a5f89c1d6934d81e49dccece60b972fae012960d0dee3c964d12",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaProjectPicker.tsx": "0c48b6f6c38301845dcbcc4429dea177b070029910a264eddca9f322a0118265",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaReception.css": "29e38d8850cb2458a970f4add92f8badc0456c4caba5f26a4bee1b1691b686a2",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaReceptionFields.tsx": "a9f20a4889c4315ce6c9a13f869a17aa39dabcf764fd37dc2428dedc3b6f55c3",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaReceptionWorkspace.css": "706376519c1f90b116e54150aeecc9890c26aa01d611b27881f3dbf600771e79",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaReceptionWorkspace.tsx": "9f0b4ee4cd5fea5f42a8fae7cb4093e5eb4bd7a799baa3f77aac0f06fb33b080",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaResponsablesEditor.tsx": "1c9521e0f9af572c76bcd84786244a9c79e46da53da9aab02dbf5c7c36b5ed31",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaRessourcesEditor.tsx": "3f3f09b14d4db8857693fec3160c749ae2eab707632cf5ba0de50705b7088ab2",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaSourceSuggestion.tsx": "b18eee12a3c35f9c6d38e64500af246fbe7ae2546c07dc3b854802774d29060e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaTransparencyPresentation.css": "866eb1e1372ba15a79fd912b05419910b7340f31aee555f4c0475195f6c9996a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaTransparencyPresentation.tsx": "b7069bf7bab7d845fe1860f423c33c94ba23406ff4ba9556ed5cb2d6530840e3",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\tetikasaTrustText.ts": "a5c5fb77be142b3eef2b095d0314dab0c03407d810f6768ac73e75ef333c2993",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaUI.css": "dc112e035c58efe20f0a54bed07d37f7edf0dbccdb339b291722f84ad2136704",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TetikasaUI.tsx": "f1812d35263b135b2e0d8536583bcd4f675a19134f033ff94b405d45526eed0c",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\Tonona.css": "abf466d1ba0b35c1fd25e4161dd7797eff0888795b3c510f08dd58a7c51274c9",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TononaPanel.tsx": "740394150df607995d5d845552279ce3bbd28e9462bddafc11a8b4804944ba89",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TononaPresentation.css": "1c7ab94f4c63016c8126080c8aa0f656d453455e04b7364111192161c942be48",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\TononaPresentation.tsx": "76768e161d869c1bb8ec6bdae5be1447620c97e55a9eb07a7a97a887c6c3e172",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\tetikasa\\useUnsavedDraftWarning.ts": "1d8fa23b1f9abc3f2b46c267868a4611264ea626f2192e01d310a85a1a6fc93d",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\controllers\\fandraisanAnjara.controller.js": "a95bd63aa9bfbf23d586dcfaa75e4ea8bd46d8b9bd1c4fd45d2656481912eaa3",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\routes\\fandraisanAnjara.routes.js": "ac33ceefa63af4ef1db61e2cac552894d9e63d148d01fa49fff8f5e44cde42cf",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\fandraisanAnjara.service.js": "437f6a0943661ce7969e3b7041ef2a732c301fe693a3cae37fe48603f1c958fc",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\src\\services\\fandraisanAnjaraSelection.service.js": "d738b099f30fa5e329ca0d10099d87d4cfbeb854a66d2b163d65c6cc5194e925",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\api\\fandraisanAnjara.ts": "2a139a76043c0acfcd1bfd47ad47d114556b091c4981d9c05c94e225eee4ff95",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\types\\fandraisanAnjara.ts": "6934a7660ab9a1a79a73f6237a2a63cc2193ac496746ed7d6cc17ddf9718a5b7",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\utils\\fandraisanAnjaraIdempotency.ts": "9ba6f7f38ea75de5a933cc55658c4ac99794c0d73eb439facae69a703412dce4",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\utils\\fandraisanAnjaraWorkflowLabels.ts": "d346ba880954f20e8151fce64f651e14bd268321a265e413777b8cf041ce816e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\FandraisanAnjara.css": "e12a892b728117d3a1f67fe2cb57430eb7daefb493572427a4b6a9ec9643faef",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\FandraisanAnjaraActions.css": "fab53b077d6fefa2dd139fcea76826b56137c98a6587211f82117d3ce32cefd7",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\FandraisanAnjaraCreatePage.tsx": "cba1eca0587d16cdc37c7abcad5dcbcbd365c5f5a5168a42b817f5e26dd7064e",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\FandraisanAnjaraDetailPage.tsx": "cc58e4bb140a60313c6cb262cb1fc33cf8ede9a35704bd4981b62aa923a9df1c",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\FandraisanAnjaraListPage.tsx": "d4c5c26b922b8dda907e737f7195afbf1fd6735f63515d8420a0d92f7fb0c039",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\FandraisanAnjaraPage.tsx": "eb0c1bd8e8f4475f8685b4f10d2106d8aecabb03a23f8d55fe0527b1503ea548",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\FandraisanAnjaraRazambeDetailPage.tsx": "3b1e6f5c4c96a0ef3c9905f1163d2053c1ea25388d32369efc290d0abb831f19",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\fandraisanAnjara\\FandraisanAnjaraContributorSelector.tsx": "b0222a4f3849d7a8855e7ff92660425eb193499537033850be6c9d4861301cf5",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\components\\fandraisanAnjara\\FandraisanAnjaraFoyerSelector.tsx": "41f0c62e12a7cf4e695c8d2b43e2942be857a2cfb8b9596cdf0a84f655752e6f",
+    "E:\\FJKM FALIMANJAKA\\backend_pitikorana\\database\\43_tetiarana_confidentialite_corrections.sql": "d85702c970ee6db625d8fc7ff99731cec4cbb8aa4e06cdf91037f03d25e85ef3",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\PersonneArbrePage.tsx": "0de5f8106ad2ba5260247143906a52c22d20b64808661086adf7ae4f8e702f0a",
+    "E:\\FJKM FALIMANJAKA\\frontend_pitikorana\\src\\pages\\public\\PersonnesPage.tsx": "9a1d243d549b91afdf6507aaae1415444262928c113a332f076c97a04485572a"
+  },
+  "blocking": {
+    "code": "HTTP_404_TETIARANA_NOT_FOUND",
+    "name": "Error"
+  },
+  "preservation": {
+    "personne": true,
+    "element": true,
+    "relation_personne": true,
+    "tetiarana_association": true,
+    "compte_membre": true
+  },
+  "protectedFilesUnchanged": true,
+  "fin": "2026-12-16T09:02:04.569Z"
+}

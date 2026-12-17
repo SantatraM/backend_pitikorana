@@ -1,0 +1,8 @@
+warning: in the working copy of 'src/config/db.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/controllers/element.controller.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/controllers/tetikasa.controller.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/routes/contactsPersonne.routes.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/routes/foyers.routes.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/routes/photosPersonne.routes.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/services/relationPersonne.service.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/services/storage.service.js', LF will be replaced by CRLF the next time Git touches it

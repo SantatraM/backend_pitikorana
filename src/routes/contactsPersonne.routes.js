@@ -1,4 +1,5 @@
 import express from "express";
+import {privateGenealogyResponse} from '../services/tetiaranaPrivacy.js';
 import {
   addContactPersonne,
   editContactPersonne,
@@ -10,6 +11,7 @@ import {
 import { optionalAuth, requireAuth } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
+router.use(requireAuth,privateGenealogyResponse);
 
 router.get("/personne/:id_personne", optionalAuth, getContactsPersonneByPersonne);
 router.get("/:id", optionalAuth, getContactPersonne);

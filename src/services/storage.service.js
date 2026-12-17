@@ -173,6 +173,18 @@ export async function uploadStorageObject(bucket, path, body, contentType) {
   }
 }
 
+// Server-side metadata check for consumers that require a PRIVATE bucket.
+// Existing photo consumers keep their current behavior.
+export async function getStorageBucketInfo(bucket) {
+  const { url, secret } = getStorageConfig();
+  if (!url || !secret) throw storageError("Configuration Storage indisponible", "STORAGE_UNAVAILABLE");
+  const response = await fetch(`${url.replace(/\/$/, "")}/storage/v1/bucket/${encodeURIComponent(bucket)}`, {
+    headers: storageHeaders(secret), cache: "no-store",
+  });
+  if (!response.ok) throw storageError("Bucket privé indisponible", "STORAGE_UNAVAILABLE");
+  return responseJson(response);
+}
+
 export async function downloadStorageObject(bucket, path) {
   const { url, secret } = getStorageConfig();
   if (!url || !secret) {

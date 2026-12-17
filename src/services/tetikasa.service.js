@@ -1,5 +1,6 @@
 import database from "../config/db.js";
 import { isBusinessManager } from "../utils/roles.js";
+import { isTetikasaOpenToParticipation } from "./tetikasaParticipation.policy.js";
 
 const TETIKASA_CREATOR_ROLES = new Set(["ADMIN", "PASTEUR", "BUREAU_ZANAKA_AMPIELEZANA"]);
 const DRAFT_STATUS = "DRAFITRA";
@@ -99,11 +100,13 @@ function normalizeDecimal(value, label, { required = false, precision, scale, mi
   }
   const normalized = String(value).trim();
   const [integer, fraction = ""] = normalized.split(".");
-  if (integer.length + fraction.length > precision || fraction.length > scale) {
+  if ((integer.replace(/^0+/, "") || "0").length > precision - scale || fraction.length > scale) {
     throw businessError(`${label} est invalide`, "TETIKASA_INVALID");
   }
-  const numeric = Number(normalized);
-  if (!Number.isFinite(numeric) || (min !== null && numeric < min)) {
+  // Callers require nonnegative prices or strictly positive quantities.
+  // Preserve decimal strings, including values beyond safe JS integers.
+  if ((typeof value === "number" && Number.isInteger(value) && !Number.isSafeInteger(value))
+    || (min !== null && min > 0 && !/[1-9]/.test(integer + fraction))) {
     throw businessError(`${label} est invalide`, "TETIKASA_INVALID");
   }
   return normalized.includes(".")
@@ -246,6 +249,7 @@ export async function getTetikasaList(auth) {
       t.id,
       t.titre,
       statut.code AS statut_code,
+      t.devise,
       createur.id AS created_by_id,
       createur.nom AS created_by_nom,
       createur.prenom AS created_by_prenom,
@@ -256,6 +260,8 @@ export async function getTetikasaList(auth) {
       t.date_creation,
       t.date_modification,
       t.id_soso_kevitra_source,
+      to_jsonb(t)->>'cloture_etat' AS cloture_etat,
+      to_jsonb(t)->>'realisation_etat' AS realisation_etat,
       COALESCE(budget.total_budget_calcule, 0)::text AS total_budget_calcule
     FROM tetikasa t
     JOIN statut_tetikasa statut ON statut.id = t.id_statut_tetikasa
@@ -273,6 +279,7 @@ export async function getTetikasaList(auth) {
   return result.rows.map((row) => ({
     id: row.id,
     titre: row.titre,
+    devise: row.devise,
     statut: { code: row.statut_code },
     created_by: {
       id: row.created_by_id,
@@ -439,7 +446,7 @@ const MAIN_EDITABLE_FIELDS = new Set([
 
 function normalizeMainPatch(body) {
   assertPlainObject(body, "Données Tetikasa invalides");
-  assertAllowedFields(body, MAIN_EDITABLE_FIELDS, "Un champ Tetikasa n'est pas modifiable");
+  assertAllowedFields(body, new Set([...MAIN_EDITABLE_FIELDS, "revision"]), "Un champ Tetikasa n'est pas modifiable");
   const patch = {};
   for (const field of MAIN_EDITABLE_FIELDS) {
     if (!Object.hasOwn(body, field)) continue;
@@ -504,11 +511,11 @@ function sameValue(left, right) {
   return (left ?? null) === (right ?? null);
 }
 
-async function addModificationHistory(idTetikasa, idActeur) {
+async function addModificationHistory(idTetikasa, idActeur, before, after) {
   await database.query(
-    `INSERT INTO tetikasa_historique (id_tetikasa, action, id_acteur)
-    VALUES ($1, 'MODIFICATION_DRAFT', $2)`,
-    [idTetikasa, idActeur],
+    `INSERT INTO tetikasa_historique (id_tetikasa, action, id_acteur, donnees_avant, donnees_apres)
+    VALUES ($1, 'MODIFICATION_DRAFT', $2, $3::jsonb, $4::jsonb)`,
+    [idTetikasa, idActeur, JSON.stringify({ id_tetikasa: idTetikasa, ...before }), JSON.stringify({ id_tetikasa: idTetikasa, ...after })],
   );
 }
 
@@ -666,6 +673,7 @@ export async function creerTetikasaManuel(body, auth) {
 
 export async function updateTetikasaDraft(idTetikasa, body, auth) {
   const idActeur = getCreator(auth);
+  const revision = normalizeEditRevision(body?.revision);
   const patch = normalizeMainPatch(body);
 
   return database.transaction(async () => {
@@ -673,22 +681,25 @@ export async function updateTetikasaDraft(idTetikasa, body, auth) {
     if (!tetikasa) throw businessError("Tetikasa introuvable", "TETIKASA_NOT_FOUND");
     assertDraft(tetikasa);
 
+    assertRevision(tetikasa, revision);
     const next = { ...tetikasa, ...patch };
     assertDateRange(next.date_debut_prevue, next.date_fin_prevue, "Période prévisionnelle");
     const changedFields = Object.keys(patch).filter((field) => !sameValue(tetikasa[field], patch[field]));
     if (changedFields.length === 0) {
-      return { modified: false, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code } };
+      return { modified: false, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code, revision: tetikasa.revision } };
     }
 
     const assignments = changedFields.map((field, index) => `${field} = $${index + 1}`);
-    await database.query(
+    const updated = await database.query(
       `UPDATE tetikasa
-      SET ${assignments.join(", ")}, date_modification = now()
-      WHERE id = $${changedFields.length + 1}`,
+      SET ${assignments.join(", ")}, date_modification = GREATEST(clock_timestamp(), date_modification + interval '1 microsecond')
+      WHERE id = $${changedFields.length + 1}
+      RETURNING to_char(date_modification AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS revision`,
       [...changedFields.map((field) => patch[field]), tetikasa.id],
     );
-    await addModificationHistory(tetikasa.id, idActeur);
-    return { modified: true, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code } };
+    const selectChanges = (row) => ({ informations: Object.fromEntries(changedFields.map(field => [field, row[field] ?? null])) });
+    await addModificationHistory(tetikasa.id, idActeur, selectChanges(tetikasa), selectChanges(next));
+    return { modified: true, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code, revision: updated.rows[0].revision } };
   });
 }
 
@@ -751,8 +762,21 @@ async function getCurrentContent(idTetikasa, { includeIds = false } = {}) {
   };
 }
 
-function sameCollection(left, right) {
-  return JSON.stringify(left) === JSON.stringify(right);
+function sameCollection(left, right, { ignoreIds = false } = {}) {
+  // Compare values, not object key order or equivalent decimal spellings.
+  // Responsibility order is not stored; other collections carry explicit ordre.
+  const canonical = (rows) => rows.map(row => Object.fromEntries(Object.keys(row).sort()
+    .filter(key => row[key] !== undefined && !(ignoreIds && key === 'id') && !(key === 'ordre' && Object.hasOwn(row, 'id_personne')))
+    .map(key => {
+      let value = row[key];
+      if (value != null && ['quantite', 'prix_unitaire_estime'].includes(key)) {
+        const [whole, fraction = ''] = String(value).split('.');
+        const trimmed = fraction.replace(/0+$/, '');
+        value = (whole.replace(/^0+/, '') || '0') + (trimmed ? '.' + trimmed : '');
+      }
+      return [key, value];
+    }))).map(row => JSON.stringify(row)).sort();
+  return JSON.stringify(canonical(left)) === JSON.stringify(canonical(right));
 }
 
 function normalizeCurrentResponsables(rows) {
@@ -785,6 +809,19 @@ function assertNoDuplicateIds(rows, collection) {
   }
 }
 
+function normalizeEditRevision(value) {
+  if (value === undefined || value === null) {
+    throw businessError("Révision requise : rechargez le projet avant de le modifier", "TETIKASA_REVISION_CONFLICT");
+  }
+  return normalizeSyncRevision(value);
+}
+
+function assertRevision(tetikasa, revision) {
+  if (tetikasa.revision !== revision) {
+    throw businessError("Le projet a été modifié : rechargez les données avant de réessayer", "TETIKASA_REVISION_CONFLICT");
+  }
+}
+
 function normalizeSyncRevision(value) {
   if (typeof value !== "string" || !REVISION_PATTERN.test(value)) {
     throw businessError("Révision Tetikasa invalide", "TETIKASA_INVALID");
@@ -797,12 +834,12 @@ function normalizeContentPatch(body) {
   const synchronization = Object.hasOwn(body, "mode");
   const fields = synchronization
     ? new Set(["mode", "revision", "responsables", "actions", "ressources", "budget"])
-    : new Set(["responsables", "actions", "ressources", "budget"]);
+    : new Set(["revision", "responsables", "actions", "ressources", "budget"]);
   assertAllowedFields(body, fields, "Un champ de contenu Tetikasa n'est pas autorisé");
   if (synchronization && body.mode !== UUID_SYNC_MODE) {
     throw businessError("Mode de synchronisation Tetikasa invalide", "TETIKASA_INVALID");
   }
-  const patch = synchronization ? { mode: UUID_SYNC_MODE, revision: normalizeSyncRevision(body.revision) } : {};
+  const patch = { ...(synchronization ? { mode: UUID_SYNC_MODE } : {}), revision: normalizeEditRevision(body.revision) };
   const options = { allowId: synchronization };
   if (Object.hasOwn(body, "responsables")) patch.responsables = normalizeResponsables(body.responsables, options);
   if (Object.hasOwn(body, "actions")) patch.actions = normalizeActions(body.actions, options);
@@ -955,8 +992,9 @@ async function updateTetikasaDraftContentSync(idTetikasa, patch, idActeur) {
     if (Object.hasOwn(patch, "actions")) await syncActions(idTetikasa, current.actions, next.actions);
     if (Object.hasOwn(patch, "ressources")) await syncRessources(idTetikasa, current.ressources, next.ressources);
     if (Object.hasOwn(patch, "budget")) await syncBudget(idTetikasa, current.budget, next.budget);
-    const revision = await database.query(`UPDATE tetikasa SET date_modification = clock_timestamp() WHERE id = $1 RETURNING to_char(date_modification AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS revision`, [idTetikasa]);
-    await addModificationHistory(idTetikasa, idActeur);
+    const revision = await database.query(`UPDATE tetikasa SET date_modification = GREATEST(clock_timestamp(), date_modification + interval '1 microsecond') WHERE id = $1 RETURNING to_char(date_modification AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS revision`, [idTetikasa]);
+    const after = await getCurrentContent(idTetikasa, { includeIds: true });
+    await addModificationHistory(idTetikasa, idActeur, current, after);
     return { modified: true, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code, revision: revision.rows[0].revision } };
   });
 }
@@ -970,7 +1008,8 @@ export async function updateTetikasaDraftContent(idTetikasa, body, auth) {
     if (!tetikasa) throw businessError("Tetikasa introuvable", "TETIKASA_NOT_FOUND");
     assertDraft(tetikasa);
 
-    const current = await getCurrentContent(idTetikasa);
+    assertRevision(tetikasa, patch.revision);
+    const current = await getCurrentContent(idTetikasa, { includeIds: true });
     const next = {
       responsables: patch.responsables ?? current.responsables,
       actions: patch.actions ?? current.actions,
@@ -992,12 +1031,12 @@ export async function updateTetikasaDraftContent(idTetikasa, body, auth) {
 
     const responsiblesChanged = Object.hasOwn(patch, "responsables")
       && !sameCollection(normalizeCurrentResponsables(current.responsables), normalizeCurrentResponsables(next.responsables));
-    const actionsChanged = Object.hasOwn(patch, "actions") && !sameCollection(current.actions, next.actions);
-    const ressourcesChanged = Object.hasOwn(patch, "ressources") && !sameCollection(current.ressources, next.ressources);
-    const budgetChanged = Object.hasOwn(patch, "budget") && !sameCollection(current.budget, next.budget);
+    const actionsChanged = Object.hasOwn(patch, "actions") && !sameCollection(current.actions, next.actions, { ignoreIds: true });
+    const ressourcesChanged = Object.hasOwn(patch, "ressources") && !sameCollection(current.ressources, next.ressources, { ignoreIds: true });
+    const budgetChanged = Object.hasOwn(patch, "budget") && !sameCollection(current.budget, next.budget, { ignoreIds: true });
     const changed = responsiblesChanged || actionsChanged || ressourcesChanged || budgetChanged;
     if (!changed) {
-      return { modified: false, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code } };
+      return { modified: false, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code, revision: tetikasa.revision } };
     }
 
     if (actionsChanged && responsiblesChanged) {
@@ -1011,9 +1050,10 @@ export async function updateTetikasaDraftContent(idTetikasa, body, auth) {
     if (ressourcesChanged) await replaceRessources(idTetikasa, next.ressources);
     if (budgetChanged) await replaceBudget(idTetikasa, next.budget);
 
-    await database.query("UPDATE tetikasa SET date_modification = now() WHERE id = $1", [idTetikasa]);
-    await addModificationHistory(idTetikasa, idActeur);
-    return { modified: true, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code } };
+    const updated = await database.query(`UPDATE tetikasa SET date_modification = GREATEST(clock_timestamp(), date_modification + interval '1 microsecond') WHERE id = $1 RETURNING to_char(date_modification AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS revision`, [idTetikasa]);
+    const after = await getCurrentContent(idTetikasa, { includeIds: true });
+    await addModificationHistory(idTetikasa, idActeur, current, after);
+    return { modified: true, tetikasa: { id: tetikasa.id, statut: tetikasa.statut_code, revision: updated.rows[0].revision } };
   });
 }
 
@@ -1024,7 +1064,10 @@ export async function getTetikasaById(idTetikasa, auth) {
     `SELECT
       t.id,
       t.id_soso_kevitra_source,
+      to_jsonb(t)->>'cloture_etat' AS cloture_etat,
+      to_jsonb(t)->>'realisation_etat' AS realisation_etat,
       t.titre,
+      to_jsonb(t)->>'perimetre_financier' AS perimetre_financier,
       t.description,
       t.raison,
       t.objectif,
@@ -1093,20 +1136,21 @@ export async function getTetikasaById(idTetikasa, auth) {
       WHERE id_tetikasa = $1`,
       [idTetikasa],
     ),
-    database.query(
-      `SELECT h.id, h.action, h.commentaire, h.date_creation,
+    canReadAll ? database.query(
+      `SELECT h.id, h.action, h.commentaire, h.date_creation, h.donnees_avant, h.donnees_apres,
         p.id AS acteur_id, p.nom AS acteur_nom, p.prenom AS acteur_prenom, p.nom_usage AS acteur_nom_usage
       FROM tetikasa_historique h
       JOIN personne p ON p.id = h.id_acteur
       WHERE h.id_tetikasa = $1
       ORDER BY h.date_creation ASC, h.id ASC`,
       [idTetikasa],
-    ),
+    ) : Promise.resolve({ rows: [] }),
   ]);
   return {
     id: main.id,
     id_soso_kevitra_source: main.id_soso_kevitra_source,
     titre: main.titre,
+    perimetre_financier: main.perimetre_financier ?? null,
     description: main.description,
     raison: main.raison,
     objectif: main.objectif,
@@ -1122,6 +1166,9 @@ export async function getTetikasaById(idTetikasa, auth) {
     date_modification: main.date_modification,
     revision: main.revision,
     statut: { id: main.statut_id, code: main.statut_code },
+    cloture_etat: main.cloture_etat ?? 'OUVERT',
+    realisation_etat: main.realisation_etat ?? 'NON_COMMENCE',
+    participations_ouvertes: isTetikasaOpenToParticipation(main.statut_code,main.cloture_etat),
     created_by: {
       id: main.created_by_id,
       nom: main.created_by_nom,
@@ -1142,6 +1189,8 @@ export async function getTetikasaById(idTetikasa, auth) {
       id: row.id,
       action: row.action,
       commentaire: row.commentaire,
+      donnees_avant: row.donnees_avant ?? null,
+      donnees_apres: row.donnees_apres ?? null,
       date_creation: row.date_creation,
       acteur: { id: row.acteur_id, nom: row.acteur_nom, prenom: row.acteur_prenom, nom_usage: row.acteur_nom_usage },
     })),

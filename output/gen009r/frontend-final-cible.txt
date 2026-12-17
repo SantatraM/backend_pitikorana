@@ -1,0 +1,14 @@
+✔ mode ascendants : liens réels inversés visuellement, parent au-dessus, jamais classé par génération (3.4241ms)
+✔ famille proche : parents, conjoints, fratrie et enfants réels sans parent inventé (0.8812ms)
+✔ conservation du chargement et des chemins ascendants bornés (6.9102ms)
+✔ FR/MG : toutes les nouvelles formulations disponibles, modes distincts des types communautaires (26.0901ms)
+✔ points d’entrée conservés : fiche individuelle non modifiée, arbre commun routé extérieurement (4.3297ms)
+✔ inscription publique : autodéclaration, référentiels indépendants, aucun annuaire nominatif (2.6803ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 662.9797

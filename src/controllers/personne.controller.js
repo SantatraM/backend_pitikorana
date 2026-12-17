@@ -1,4 +1,5 @@
 import Personne from "../models/Personne.js";
+import { familyCreationError } from "../services/familyElementCreation.service.js";
 import * as s from "../services/personne.service.js";
 import { getFoyerFormePreview, getPersistentFoyerByPersonne } from "../services/foyer.service.js";
 import {
@@ -310,6 +311,7 @@ export async function addComplete(q, r) {
       data: result,
     });
   } catch (e) {
+    if (q.body?.element_represente) return familyCreationError(e,r);
     return err(e, r);
   }
 }

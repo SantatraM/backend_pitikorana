@@ -11,6 +11,7 @@ import villeRoutes from "./routes/villes.routes.js";
 import liensFalimanjakaRoutes from "./routes/liensFalimanjaka.routes.js";
 import typesElementRoutes from "./routes/typesElement.routes.js";
 import elementsRoutes from "./routes/elements.routes.js";
+import tetiaranaRoutes, { isTetiaranaRequest } from "./routes/tetiarana.routes.js";
 import sexesRoutes from "./routes/sexes.routes.js";
 import statutsRoutes from "./routes/statuts.routes.js";
 import personnesRoutes from "./routes/personnes.routes.js";
@@ -34,6 +35,7 @@ import demandesInscriptionRoutes, {
   createDemandesInscriptionRouter,
 } from "./routes/demandesInscription.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import securityPinRoutes from "./routes/securityPin.routes.js";
 import initialisationRoutes from "./routes/initialisation.routes.js";
 import utilisateursRoutes from "./routes/utilisateurs.routes.js";
 import journeesAlahadinTaranakaRoutes from "./routes/journeesAlahadinTaranaka.routes.js";
@@ -43,6 +45,7 @@ import sosoKevitraRoutes, {
 import tetikasaRoutes from "./routes/tetikasa.routes.js";
 import fandraisanAnjaraRoutes from "./routes/fandraisanAnjara.routes.js";
 import foyersRoutes from "./routes/foyers.routes.js";
+import vaovaoRoutes, { isVaovaoRequest, createVaovaoRouter } from "./routes/vaovao.routes.js";
 import {
   getRequestContext,
   runWithRequestContext,
@@ -77,7 +80,7 @@ function isAllowedFrontendOrigin(origin) {
   );
 }
 
-export function createApp({ photoUploadMiddleware, requestContext = null, recoveryRouter = passwordRecoveryRoutes } = {}) {
+export function createApp({ photoUploadMiddleware, vaovaoUploadMiddleware, requestContext = null, recoveryRouter = passwordRecoveryRoutes } = {}) {
   const app = express();
 
   app.use((req, res, next) => {
@@ -100,7 +103,7 @@ export function createApp({ photoUploadMiddleware, requestContext = null, recove
   // The public information form has its own smaller parser, after its protections.
   const jsonParser = express.json();
   app.use((req, res, next) =>
-    isInformationRequest(req.path)
+    isInformationRequest(req.path) || isVaovaoRequest(req.path) || isTetiaranaRequest(req.path)
       ? next() : jsonParser(req, res, next));
 
   if (requestContext) {
@@ -121,6 +124,7 @@ export function createApp({ photoUploadMiddleware, requestContext = null, recove
   app.use("/api/liens-falimanjaka", liensFalimanjakaRoutes);
   app.use("/api/types-element", typesElementRoutes);
   app.use("/api/elements", elementsRoutes);
+  app.use("/api/tetiarana", tetiaranaRoutes);
   app.use("/api/sexes", sexesRoutes);
   app.use("/api/statuts", statutsRoutes);
   app.use("/api/personnes", personnesRoutes);
@@ -153,6 +157,7 @@ export function createApp({ photoUploadMiddleware, requestContext = null, recove
       : demandesInscriptionRoutes,
   );
   app.use("/api/auth", authRoutes);
+  app.use("/api/securite", securityPinRoutes);
   app.use("/api/recuperation", recoveryRouter);
   app.use("/api/initialisation", initialisationRoutes);
   app.use("/api/utilisateurs", utilisateursRoutes);
@@ -167,6 +172,15 @@ export function createApp({ photoUploadMiddleware, requestContext = null, recove
   app.use("/api/fandraisan-anjara", fandraisanAnjaraRoutes);
   app.use("/api/foyers", foyersRoutes);
   app.use("/api/demandes-information", demandesInformationRoutes);
+  app.use("/api/vaovao", vaovaoUploadMiddleware
+    ? createVaovaoRouter({ mediaUploadMiddleware: vaovaoUploadMiddleware }) : vaovaoRoutes);
+
+  app.use((error, req, res, next) => {
+    if (!/^\/api\/securite\/pin(?:\/|$)/i.test(req.path)) return next(error);
+    const status = error.type === "entity.too.large" ? 413 : error.type === "entity.parse.failed" ? 400 : 503;
+    return res.status(status).set("Cache-Control", "no-store")
+      .json({ success: false, code: status === 503 ? "SEC_PIN_UNAVAILABLE" : "SEC_PIN_INVALID", message: "Opération PIN impossible." });
+  });
 
   // Recovery-only parser/error responses must never echo submitted credentials.
   app.use((error, req, res, next) => {

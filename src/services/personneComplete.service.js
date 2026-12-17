@@ -1,3 +1,4 @@
+import { createPersonRepresentative, createFamilyInTransaction } from "./familyElementCreation.service.js";
 import database from "../config/db.js";
 import Personne from "../models/Personne.js";
 import ContactsPersonne from "../models/ContactsPersonne.js";
@@ -123,7 +124,7 @@ export async function createPersonneComplete(body, lang = "fr", auth = null) {
     centresInteret,
   });
 
-  return database.transaction(async () => {
+  const work = async (familyRepository = null, familyContext = null, familyElement = null) => {
     const created = await createPersonne(
       personne,
       lang,
@@ -131,6 +132,12 @@ export async function createPersonneComplete(body, lang = "fr", auth = null) {
       auth,
     );
     const idPersonne = created.id;
+    let familyResult = null;
+    if (familyElement) {
+      familyResult = await createFamilyInTransaction(familyRepository, familyElement, familyContext, {personId:idPersonne,personIsNew:true});
+      await database.query("UPDATE personne SET id_element=$2 WHERE id=$1",[idPersonne,familyResult.element_id]);
+      created.id_element=familyResult.element_id;
+    }
 
     for (const contact of contacts) {
       await createContactPersonne(
@@ -195,8 +202,9 @@ export async function createPersonneComplete(body, lang = "fr", auth = null) {
       );
     }
 
-    return { id_personne: idPersonne, personne: created };
-  });
+    return { id_personne: idPersonne, personne: created, ...(familyResult ?? {}) };
+  };
+  return payload.element_represente ? createPersonRepresentative(auth,payload.element_represente,payload,work) : database.transaction(work);
 }
 
 function requiredList(payload, key, label) {
