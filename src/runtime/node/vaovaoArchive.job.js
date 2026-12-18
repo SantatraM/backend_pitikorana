@@ -120,5 +120,14 @@ export async function runArchiveCli({
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  process.exitCode = await runArchiveCli();
+  runArchiveCli()
+    .then((exitCode) => {
+      process.exitCode = exitCode;
+    })
+    .catch(() => {
+      console.error(JSON.stringify({
+        event: "vaovao_archive_cli_unhandled_error"
+      }));
+      process.exitCode = 1;
+    });
 }
